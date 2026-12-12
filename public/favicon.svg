@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded brand badge -->
+  <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+  <!-- Water droplet representing sanitaryware -->
+  <path d="M32 10 C32 10 15 28.5 15 39.5 C15 48.9 22.6 56 32 56 C41.4 56 49 48.9 49 39.5 C49 28.5 32 10 32 10 Z" fill="url(#dropGrad)"/>
+  <!-- Subtle inner shine / 'S' curve accent -->
+  <path d="M25.5 36.5 C24 41.5 26.5 46.5 31 48" fill="none" stroke="#667eea" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+</svg>
