@@ -1,67 +1,93 @@
-<div class="about-container py-5">
-  <div class="container">
-    <div class="row align-items-center">
-
-      <div class="col-lg-7 text-start">
-        <h6 class="text-primary fw-bold text-uppercase tracking-wider mb-2">Since 2018</h6>
-        <h1 class="display-5 fw-bold text-dark mb-4">Quality Sanitary Solutions at <span class="text-primary">Shaheen Sanitary</span></h1>
-
-        <p class="lead text-muted mb-4">
+<div class="about-wrapper">
+  <section class="about-hero-card">
+    <div class="row align-items-center g-4">
+      <!-- Left Story & Info -->
+      <div class="col-lg-7">
+        <span class="about-eyebrow">
+          <i class="fa-solid fa-award me-1"></i>Trusted Since 2018
+        </span>
+        <h1 class="about-title">
+          Quality Sanitary Solutions at <span class="brand-highlight">Shaheen Sanitary</span>
+        </h1>
+        <p class="about-lead">
           Located in the heart of <strong>Ichapura Bazar, Shirajdikhan</strong>, we are your trusted partner for premium sanitary ware and plumbing solutions. From modern kitchen fittings to durable bathroom essentials, we bring quality directly to your doorstep.
         </p>
 
-        <div class="row g-4 mb-5">
-          <div class="col-md-6">
-            <h5 class="fw-bold"><i class="bi bi-check-circle-fill text-primary me-2"></i>Wide Selection</h5>
-            <p class="small text-secondary">Premium Pipes, Taps, Sinks, Comodes, and Kitchen fittings tailored for longevity.</p>
+        <!-- Key Highlights Grid (Mobile-friendly) -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <div class="about-feature-box">
+              <div class="feature-icon">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div>
+                <h6 class="feature-title">Wide Selection</h6>
+                <p class="feature-desc">Premium pipes, taps, sinks, commodes, and kitchen fittings built for longevity.</p>
+              </div>
+            </div>
           </div>
-          <div class="col-md-6">
-            <h5 class="fw-bold"><i class="bi bi-geo-alt-fill text-primary me-2"></i>Physical Store</h5>
-            <p class="small text-secondary">Visit us at Ichapura Bazar, Shirajdikhan road for expert consultation.</p>
+
+          <div class="col-sm-6">
+            <div class="about-feature-box">
+              <div class="feature-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h6 class="feature-title">Physical Store</h6>
+                <p class="feature-desc">Visit us at Ichapura Bazar, Shirajdikhan road for hands-on consultation.</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-3 align-items-center mt-4">
-
-          <a href="https://www.facebook.com/people/Plumber-work-2040/61562644745398/"
-             target="_blank"
-             style="color: #1e40af"
-             class="btn btn-fb px-4 py-2 fw-bold shadow-sm me-2 fb-button">
-            <i class="fa-brands fa-facebook"></i>Facebook Page
+        <!-- Action Buttons (Touch-friendly on mobile) -->
+        <div class="about-actions">
+          <a routerLink="/products" class="about-btn-primary">
+            <i class="fa-solid fa-bag-shopping me-2"></i>Browse Products
           </a>
-
-          <a href="https://www.youtube.com/@Plumberwork2040"
-             style="color: #d30000"
+          <a href="https://www.facebook.com/profile.php?id=61562644745398"
              target="_blank"
-             class="btn btn-yt px-4 py-2 fw-bold shadow-sm youTube-button">
+             rel="noopener noreferrer"
+             class="about-btn-secondary">
+            <i class="fa-brands fa-facebook me-2"></i>Facebook Page
+          </a>
+          <a href="https://www.youtube.com/@Plumberwork2040"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="about-btn-secondary">
             <i class="fa-brands fa-youtube me-2"></i>YouTube Channel
           </a>
-
         </div>
       </div>
 
-      <div class="col-lg-5 mt-5 mt-lg-0">
-        <div class="card border-0 shadow-lg overflow-hidden rounded-4">
-          <div class="bg-primary p-5 text-white text-center">
-            <h2 class="display-4 fw-bold">100%</h2>
-            <p class="mb-0">Authentic Products</p>
+      <!-- Right Authenticity Card -->
+      <div class="col-lg-5">
+        <div class="authenticity-card">
+          <div class="authenticity-header">
+            <span class="authenticity-percent">100%</span>
+            <p class="authenticity-label mb-0">Authentic Products</p>
           </div>
-          <div class="card-body p-4">
-            <ul class="list-group list-group-flush">
-              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                SS Pipe & Fittings <span class="badge bg-light text-dark rounded-pill">Premium</span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                Kitchen & Basin Sinks <span class="badge bg-light text-dark rounded-pill">Top Grade</span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                Plumbing Consultation <span class="badge bg-light text-dark rounded-pill">Expert</span>
-              </li>
-            </ul>
+          <div class="authenticity-body">
+            <div class="specialty-row">
+              <span class="specialty-name"><i class="fa-solid fa-wrench me-2"></i>SS Pipe &amp; Fittings</span>
+              <span class="specialty-badge">Premium</span>
+            </div>
+            <div class="specialty-row">
+              <span class="specialty-name"><i class="fa-solid fa-sink me-2"></i>Kitchen &amp; Basin Sinks</span>
+              <span class="specialty-badge">Top Grade</span>
+            </div>
+            <div class="specialty-row">
+              <span class="specialty-name"><i class="fa-solid fa-headset me-2"></i>Plumbing Consultation</span>
+              <span class="specialty-badge">Expert</span>
+            </div>
+
+            <a href="https://wa.me/8801716750237" target="_blank" rel="noopener noreferrer" class="about-whatsapp-bar">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>Call / WhatsApp: +880 1716-750237</span>
+            </a>
           </div>
         </div>
       </div>
-
     </div>
-  </div>
+  </section>
 </div>

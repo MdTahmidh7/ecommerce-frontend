@@ -1,26 +1,20 @@
-.registration-container {
-  /*display: flex;*/
-  /*justify-content: center;*/
-  /*align-items: center;*/
-  /*min-height: 100vh;*/
-  /*padding: 1rem;*/
-}
-
+/* Registration Page — Centralized Design Tokens */
 .registration-card {
   width: 100%;
   max-width: 500px;
-  background-color: #ffffff;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 1.25rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 .card-header {
-  background: linear-gradient(135deg, #0d6efd 0%, #007bff 100%);
-  color: #fff;
-  padding: 2rem;
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  padding: 1.75rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -38,12 +32,12 @@
 .modal-title {
   font-weight: 700;
   margin-bottom: 0.25rem;
-  font-size: 1.75rem;
+  font-size: 1.6rem;
 }
 
 .modal-subtitle {
   font-size: 0.9rem;
-  opacity: 0.9;
+  color: var(--color-primary-light);
   margin-bottom: 0;
 }
 
@@ -54,7 +48,7 @@
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .form-group {
@@ -64,34 +58,35 @@
 .form-group label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #4a5568;
+  color: var(--color-text-primary);
   margin-bottom: 0.5rem;
   display: block;
 }
 
 .form-control {
-  border: 1px solid #e2e8f0;
+  border: 1.5px solid var(--color-border);
   border-radius: 0.75rem;
   padding: 0.75rem 1rem;
-  transition: all 0.3s ease;
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
+  transition: all 0.2s ease;
   font-size: 1rem;
-  color: #2d3748;
 }
 
 .form-control:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
   outline: none;
 }
 
 .form-control::placeholder {
-  color: #a0aec0;
+  color: var(--color-text-muted);
 }
 
 .error-message {
   display: flex;
   align-items: center;
-  color: #e53e3e;
+  color: var(--color-danger);
   font-size: 0.8rem;
   margin-top: 0.5rem;
   font-weight: 500;
@@ -104,12 +99,12 @@
 }
 
 .form-control.ng-touched.ng-invalid {
-  border-color: #e53e3e;
+  border-color: var(--color-danger);
 }
 
 .location-group {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 576px) {
@@ -119,12 +114,12 @@
 }
 
 .card-footer {
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 2rem;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  background-color: #f8f9fa;
-  border-top: 1px solid #e2e8f0;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
 
 .btn-ghost {
@@ -132,16 +127,17 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  color: #4a5568;
+  color: var(--color-text-secondary);
   background-color: transparent;
-  border: none;
-  transition: all 0.3s ease;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  transition: all 0.2s ease;
 }
 
 .btn-ghost:hover {
-  color: #2d3748;
-  background-color: #edf2f7;
-  border-radius: 0.5rem;
+  color: var(--color-text-primary);
+  background-color: var(--color-primary-light);
 }
 
 .btn-gradient {
@@ -149,21 +145,23 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-text-inverse);
   padding: 0.75rem 2rem;
-  background: linear-gradient(90deg, #0d6efd 0%, #007bff 100%);
+  background-color: var(--color-primary);
   border: none;
   border-radius: 0.75rem;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
-.btn-gradient:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+.btn-gradient:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-gradient:disabled {
-  opacity: 0.7;
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -175,7 +173,6 @@
   gap: 0.5rem;
 }
 
-/* OTP Modal Styles */
 .otp-input-container {
   max-width: 300px;
   margin: 0 auto;
@@ -186,63 +183,17 @@
   height: 45px;
   font-size: 1.25rem;
   border-radius: 0.5rem;
-  border-color: #dee2e6;
-  background-color: #f8f9fa;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
 }
 
 .otp-input:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .disabled-link {
   pointer-events: none;
-  color: #6c757d !important;
-}
-
-.modal-content.shadow-lg {
-  box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
-}
-
-.alert-danger {
-  color: #842029;
-  background-color: #f8d7da;
-  border-color: #f5c2c7;
-  padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-/*OTP Progress bar*/
-.countdown-container {
-  position: relative;
-  width: 100%;
-  max-width: 300px;
-  margin: 1rem auto;
-  text-align: center;
-}
-
-.progress {
-  height: 30px;
-  background-color: #e9ecef;
-  border-radius: 50px;
-  overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.progress-bar {
-  background: linear-gradient(135deg, #a1aef6 0%, #d6b7f8 50%, #fcd0ff 100%);
-  transition: width 1s linear;
-}
-
-.countdown-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #000;
-  font-weight: 500;
-  font-size: 0.9rem;
-  z-index: 2;
+  opacity: 0.6;
 }

@@ -1,76 +1,68 @@
-<div class="d-flex flex-column min-vh-100 bg-light">
+<div class="d-flex flex-column min-vh-100 app-shell">
   <!-- Navbar Component -->
   <app-navbar *ngIf="showNavbar" (messageEvent)="setMessage($event)"></app-navbar>
 
   <!-- Main Content Area -->
-  <main class="container">
+  <main class="container flex-grow-1">
     <!-- Message Display (Bootstrap Alert) -->
-    <div *ngIf="message" class="alert alert-info alert-dismissible fade show w-100" role="alert">
+    <div *ngIf="message" class="alert alert-info alert-dismissible fade show w-100 mt-2" role="alert">
       {{ message }}
       <button type="button" class="btn-close" aria-label="Close" (click)="clearMessage()"></button>
     </div>
     <router-outlet></router-outlet>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer-modern mt-auto animate__animated animate__fadeInUp">
+  <!-- Compact Mobile-First Footer -->
+  <footer class="footer-modern mt-auto">
     <div class="container">
-      <div class="row gy-4">
-
-        <div class="col-lg-4 col-md-6">
-          <h4 class="footer-logo mb-3">Shaheen <span class="text-dark">Sanitary</span></h4>
-          <p class="footer-description text-muted">
-            Your trusted destination for premium sanitary ware in Ichapura Bazar. Quality products and expert plumbing solutions since 2026.
-          </p>
-          <div class="contact-item d-flex align-items-center mb-2">
-            <i class="fa-solid fa-location-dot text-dark me-3"></i>
-            <span class="text-muted small">Ichapura Bazar, Shirajdikhan, Bangladesh</span>
+      <div class="row gy-3 align-items-center justify-content-between">
+        <!-- Brand & Location -->
+        <div class="col-lg-5 col-md-12">
+          <div class="footer-brand-row">
+            <div class="footer-brand-wrap">
+              <span class="footer-brand-icon">
+                <i class="fa-solid fa-droplet"></i>
+              </span>
+              <h5 class="footer-logo mb-0">Shaheen <span>Sanitary</span></h5>
+            </div>
+            <span class="footer-location">
+              <i class="fa-solid fa-location-dot"></i>
+              Ichapura Bazar, Shirajdikhan, BD
+            </span>
           </div>
+          <p class="footer-description mb-0 mt-1">
+            Premium sanitary ware &amp; expert plumbing solutions since 2018.
+          </p>
         </div>
 
-        <div class="col-lg-2 col-md-6">
-          <h5 class="footer-heading mb-4">Quick Links</h5>
-          <ul class="list-unstyled footer-links">
-            <li><a class="text-dark" routerLink="/home"><i class="fa-solid fa-chevron-right me-2"></i>Home</a></li>
-            <li><a class="text-dark" routerLink="/products"><i class="fa-solid fa-chevron-right me-2"></i>Products</a></li>
-            <li><a class="text-dark" routerLink="/about"><i class="fa-solid fa-chevron-right me-2"></i>About Us</a></li>
+        <!-- Quick Links (Inline Compact) -->
+        <div class="col-lg-3 col-6">
+          <ul class="list-unstyled footer-links-inline mb-0">
+            <li><a routerLink="/home">Home</a></li>
+            <li><a routerLink="/products">Products</a></li>
+            <li><a routerLink="/about">About</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-3 col-md-6">
-          <h5 class="footer-heading mb-4">Support</h5>
-          <div class="contact-box p-3 rounded-3 bg-dark-soft">
-            <p class="small text-uppercase fw-bold text-muted mb-2">Call or WhatsApp</p>
-            <a href="https://wa.me/8801716750237" target="_blank" class="whatsapp-link d-flex align-items-center">
-              <i class="fa-brands fa-whatsapp fa-2x text-success me-2"></i>
-              <span class="fw-bold text-white">+880 1716-750237</span>
-            </a>
-          </div>
+        <!-- Support & Social -->
+        <div class="col-lg-4 col-6 d-flex align-items-center justify-content-end gap-2 flex-wrap">
+          <a href="https://wa.me/8801716750237" target="_blank" rel="noopener noreferrer" class="footer-support-pill" title="Call or WhatsApp +880 1716-750237">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="d-none d-sm-inline">+880 1716-750237</span>
+            <span class="d-inline d-sm-none">WhatsApp</span>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61562644745398" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://www.youtube.com/@Plumberwork2040" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
         </div>
-
-        <div class="col-lg-3 col-md-6 text-lg-end">
-          <h5 class="footer-heading mb-4">Follow Us</h5>
-          <div class="social-icons d-flex justify-content-lg-end gap-3">
-            <a href="https://www.facebook.com/people/Plumber-work-2040/61562644745398/" target="_blank" class="social-btn fb">
-              <i class="fa-brands fa-facebook-f"></i>
-            </a>
-            <a href="https://www.youtube.com/@Plumberwork2040" target="_blank" class="social-btn yt">
-              <i class="fa-brands fa-youtube"></i>
-            </a>
-          </div>
-        </div>
-
       </div>
 
-      <div class="footer-bottom mt-5 pt-4 border-top border-secondary">
-        <div class="row align-items-center">
-          <div class="col-md-6 text-center text-md-start">
-            <p class="mb-0 text-muted small">&copy; {{ currentYear }} Shaheen Sanitary. All rights reserved.</p>
-          </div>
-          <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
-            <p class="mb-0 text-muted small">Designed for Quality & Reliability</p>
-          </div>
-        </div>
+      <div class="footer-bottom">
+        <span>&copy; {{ currentYear }} Shaheen Sanitary. All rights reserved.</span>
+        <span class="d-none d-sm-inline">• Designed for Quality &amp; Reliability</span>
       </div>
     </div>
   </footer>

@@ -1,31 +1,39 @@
 .admin-panel {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
+  background-color: var(--color-background);
 }
 
 .sidebar {
   width: 250px;
-  background-color: #f8f9fa;
+  background-color: var(--color-card);
   padding: 20px;
-  border-right: 1px solid #dee2e6;
+  border-right: 1px solid var(--color-border);
 }
 
 .sidebar-title {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
   margin-bottom: 20px;
 }
 
 .nav-link {
-  color: #333;
+  color: var(--color-text-secondary);
   padding: 10px 15px;
-  border-radius: 5px;
-  margin-bottom: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
 }
 
 .nav-link.active {
-  background-color: #007bff;
-  color: #fff;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
 }
 
 .main-content {

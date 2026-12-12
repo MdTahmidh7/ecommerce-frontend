@@ -1402,11 +1402,11 @@
 }
 
 ::ng-deep .checkout-modal-window .modal-content {
-  border: none;
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
-  background: #ffffff;
+  box-shadow: var(--shadow-lg);
+  background: var(--color-card);
 }
 
 @media (max-width: 576px) {
@@ -1422,8 +1422,8 @@
 }
 
 .checkout-header {
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-  color: #ffffff;
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
   padding: 14px 20px;
   display: flex;
   align-items: center;
@@ -1440,31 +1440,31 @@
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--color-text-inverse);
   flex-shrink: 0;
 }
 
 .checkout-title {
   font-size: 1.02rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-text-inverse);
   padding: 2px 4px;
   letter-spacing: 0.2px;
 }
 
 .checkout-subtitle {
   font-size: 0.76rem;
-  color: #e0e7ff;
+  color: var(--color-primary-light);
 }
 
 .checkout-close-btn {
   background: rgba(255, 255, 255, 0.18);
   border: none;
-  color: #ffffff;
+  color: var(--color-text-inverse);
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -1477,13 +1477,13 @@
 }
 
 .checkout-close-btn:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.32);
   transform: scale(1.05);
 }
 
 .checkout-body {
   padding: 18px 22px;
-  background: #ffffff;
+  background: var(--color-card);
   max-height: calc(85vh - 120px);
   overflow-y: auto;
 }
@@ -1496,22 +1496,22 @@
 }
 
 .checkout-product-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 10px 14px;
 }
 
 .checkout-product-calc {
   font-size: 0.82rem;
-  color: #334155;
+  color: var(--color-text-primary);
   margin-top: 3px;
   line-height: 1.4;
 }
 
 .checkout-product-calc .delivery-text {
   font-size: 0.76rem;
-  color: #64748b;
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 
@@ -1520,27 +1520,27 @@
   height: 44px;
   object-fit: cover;
   border-radius: 6px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
   flex-shrink: 0;
 }
 
 .checkout-product-name {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--color-text-primary);
   line-height: 1.25;
 }
 
 .checkout-product-meta {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 
 .checkout-total-badge .total-label {
   font-size: 0.68rem;
-  color: #64748b;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -1548,19 +1548,19 @@
 .checkout-total-badge .total-amount {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #2563eb;
+  color: var(--color-primary);
   line-height: 1.2;
 }
 
 .checkout-total-badge .delivery-hint {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .checkout-label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--color-text-primary);
   margin-bottom: 3px;
   display: block;
 }
@@ -1569,20 +1569,22 @@
   font-size: 0.9rem;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
   min-height: 40px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .checkout-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .checkout-footer {
   padding: 14px 22px 22px;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1602,23 +1604,23 @@
   padding: 8px 14px;
   font-size: 0.88rem;
   font-weight: 500;
-  color: #475569;
-  background-color: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  color: var(--color-text-secondary);
+  background-color: var(--color-card);
+  border: 1.5px solid var(--color-border-strong);
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .checkout-cancel-btn:hover {
-  background-color: #f1f5f9;
-  color: #1e293b;
-  border-color: #94a3b8;
+  background-color: var(--color-primary-light);
+  color: var(--color-text-primary);
+  border-color: var(--color-primary);
 }
 
 .checkout-submit-btn {
@@ -1628,27 +1630,28 @@
   padding: 8px 16px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary);
   border: none;
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .checkout-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
 
 .checkout-submit-btn:disabled {
-  opacity: 0.6;
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
   cursor: not-allowed;
   transform: none;
 }
@@ -1696,15 +1699,15 @@
 }
 
 ::ng-deep .otp-modal-window .modal-content {
-  border: none !important;
+  border: 1px solid var(--color-border) !important;
   border-radius: 16px !important;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2) !important;
+  box-shadow: var(--shadow-lg) !important;
   overflow: hidden !important;
-  background: #ffffff !important;
+  background: var(--color-card) !important;
 }
 
 .otp-modal-container {
-  background: #ffffff;
+  background: var(--color-card);
   padding: 16px 16px 14px;
   position: relative;
 }
@@ -1717,24 +1720,24 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+  box-shadow: var(--shadow-sm);
 }
 
 .otp-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text-primary);
   margin: 0 0 2px;
 }
 
 .otp-subtitle {
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--color-text-secondary);
   margin: 0;
   line-height: 1.35;
 }
@@ -1755,8 +1758,8 @@
 
 .otp-phone-badge {
   display: inline-block;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
   padding: 1px 8px;
   border-radius: 6px;
   font-weight: 600;
@@ -1766,7 +1769,7 @@
 
 .otp-timer-text {
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--color-text-secondary);
   margin-bottom: 10px;
 }
 
@@ -1792,15 +1795,15 @@
   margin: 0 !important;
   font-size: 1.35rem !important;
   font-weight: 700 !important;
-  color: #0f172a !important;
+  color: var(--color-text-primary) !important;
   text-align: center !important;
   line-height: 44px !important;
   border-radius: 8px !important;
-  border: 1.5px solid #cbd5e1 !important;
-  background-color: #f8fafc !important;
+  border: 1.5px solid var(--color-border-strong) !important;
+  background-color: var(--color-surface) !important;
   box-sizing: border-box !important;
   transition: all 0.15s ease;
-  caret-color: #2563eb;
+  caret-color: var(--color-primary);
   -webkit-appearance: none;
 }
 
@@ -1813,10 +1816,10 @@
 }
 
 .otp-digit-box:focus {
-  background-color: #ffffff !important;
-  border-color: #2563eb !important;
-  color: #0f172a !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
+  background-color: var(--color-card-hover) !important;
+  border-color: var(--color-focus) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: 0 0 0 3px var(--color-focus-ring) !important;
   outline: none !important;
 }
 
@@ -1832,9 +1835,9 @@
   padding: 6px 10px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #475569;
-  background-color: #f8fafc;
-  border: 1.5px solid #cbd5e1;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
@@ -1844,9 +1847,9 @@
 }
 
 .otp-cancel-btn:hover {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  color: #1e293b;
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 .otp-submit-btn {
@@ -1855,24 +1858,25 @@
   padding: 6px 12px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary);
   border: none;
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
 }
 
 .otp-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background-color: var(--color-primary-hover);
 }
 
 .otp-submit-btn:disabled {
-  opacity: 0.55;
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
   cursor: not-allowed;
   box-shadow: none;
 }

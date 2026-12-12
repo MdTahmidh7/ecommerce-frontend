@@ -1,141 +1,189 @@
-<!-- Hero Section -->
-<section class="hero-section-top">
-  <div class="container px-5">
-    <div class="row align-items-center">
-      <div class="col-lg-6 hero-content animate__animated animate__fadeInLeft">
-        <h1 class="hero-title">Discover Amazing Products</h1>
-        <p class="hero-subtitle">Shop the latest trends with our curated collection of premium products.</p>
+<div class="home-wrapper">
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="row align-items-center g-4 position-relative">
+      <div class="col-lg-7">
+        <span class="hero-badge">
+          <i class="fa-solid fa-droplet me-2"></i>Shaheen Sanitary • Ichapura Bazar
+        </span>
+        <h1 class="hero-title">
+          Quality Sanitaryware &amp; <span class="text-accent">Plumbing Solutions</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover durable bathroom fittings, faucets, pipes, and modern sanitary essentials — backed by practical plumbing expertise and fast delivery across Bangladesh.
+        </p>
+
+        <div class="hero-actions">
+          <a routerLink="/products" class="btn-hero-primary">
+            <i class="fa-solid fa-bag-shopping me-2"></i>Browse Products
+          </a>
+          <a href="#video-showcase" class="btn-hero-secondary">
+            <i class="fa-brands fa-youtube me-2"></i>Watch Product Video
+          </a>
+        </div>
+
         @if (!isAuthenticated()) {
-          <div class="hero-buttons">
-            <a routerLink="/login" class="btn btn-primary btn-lg custom-btn-gradient-primary me-3">
-              Login
-            </a>
-            <a routerLink="/register" class="btn btn-secondary btn-lg custom-btn-gradient-secondary">
-              Register
-            </a>
+          <div class="hero-auth-links">
+            <span>Already have an account?</span>
+            <a routerLink="/login">Login</a>
+            <span class="dot">•</span>
+            <a routerLink="/register">Create Account</a>
           </div>
         }
       </div>
-      <div class="col-lg-6 hero-image animate__animated animate__fadeInRight">
-        <div class="image-container">
-          <div class="floating-shape shape1"></div>
-          <div class="floating-shape shape2"></div>
-          <div class="floating-shape shape3"></div>
+
+      <div class="col-lg-5">
+        <div class="hero-feature-panel">
+          <div class="panel-header">
+            <span class="panel-dot"></span>
+            <span class="panel-label">Why Customers Trust Us</span>
+          </div>
+          <div class="panel-grid">
+            <div class="panel-item">
+              <div class="panel-icon"><i class="fa-solid fa-award"></i></div>
+              <div>
+                <h6>100% Authentic</h6>
+                <p>Tested &amp; reliable fittings</p>
+              </div>
+            </div>
+            <div class="panel-item">
+              <div class="panel-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+              <div>
+                <h6>Cash on Delivery</h6>
+                <p>Pay safely at doorstep</p>
+              </div>
+            </div>
+            <div class="panel-item">
+              <div class="panel-icon"><i class="fa-solid fa-wrench"></i></div>
+              <div>
+                <h6>Plumber Guides</h6>
+                <p>Real installation demos</p>
+              </div>
+            </div>
+            <div class="panel-item">
+              <div class="panel-icon"><i class="fa-solid fa-headset"></i></div>
+              <div>
+                <h6>Direct Assistance</h6>
+                <p>+880 1716-750237</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<div class="home-page-container">
-  <!-- Hero Section -->
-  <section class="hero-section text-white d-flex align-items-center justify-content-center text-center">
-    <div class="text-content-box p-4 p-md-5 rounded-4 shadow-lg animate__animated animate__fadeInUp animate__delay-0-5s">
-      <h1 class="display-3 fw-bolder mb-3">Timeless Style, Effortless You.</h1>
-      <p class="lead mb-4">Discover curated collections that define modern luxury and personal expression.</p>
-      <a routerLink="/products" class="btn btn-lg px-5 py-3 rounded-pill shadow hero-cta-btn custom-gradient-btn">
-        Shop New Arrivals
-      </a>
-    </div>
   </section>
 
-  <!-- Featured Categories Section -->
-  <!--<section class="py-5 bg-light section-padding">
-    <div class="container">
-      <h2 class="text-center mb-5 display-5 fw-bold text-dark animate__animated animate__fadeInUp animate__delay-1s">Shop by Category</h2>
-      <div class="row g-4">
-        <div class="col-6 col-md-3" *ngFor="let category of categories">
-          <a [routerLink]="category.link" class="text-decoration-none">
-            <div class="card border-0 rounded-4 overflow-hidden category-card shadow-sm animate__animated animate__fadeInUp">
-              <img [src]="category.image" class="card-img-top category-img" alt="{{ category.name }}">
-              <div class="card-img-overlay d-flex align-items-end p-3 category-overlay">
-                <h5 class="card-title text-white fw-bold category-title">{{ category.name }}</h5>
-              </div>
+  <!-- Video Showcase & Social Community Section -->
+  <section id="video-showcase" class="showcase-section">
+    <div class="section-head text-center">
+      <span class="section-eyebrow">Featured Video &amp; Community</span>
+      <h2 class="section-heading">See Our Products in Action</h2>
+      <p class="section-sub">
+        Watch our latest product demonstration and subscribe to our official channels for plumbing tips and new arrivals.
+      </p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <!-- YouTube Video Embed -->
+      <div class="col-lg-7">
+        <div class="video-card h-100">
+          <div class="video-frame-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/JL03qUoeUi4?si=vWTOTGpGdZ9L4DZq"
+              title="YouTube video player"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-card-footer">
+            <div class="d-flex align-items-center gap-2">
+              <span class="live-badge"><i class="fa-brands fa-youtube me-1"></i>Featured Video</span>
+              <span class="video-caption">Product Demo &amp; Installation Guide</span>
             </div>
+            <a [href]="youtubeChannelUrl" target="_blank" rel="noopener noreferrer" class="watch-channel-link">
+              More Videos <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Channel & Facebook Page Cards -->
+      <div class="col-lg-5 d-flex flex-column gap-3">
+        <!-- YouTube Channel Card -->
+        <div class="social-connect-card flex-fill">
+          <div class="social-card-top">
+            <div class="social-icon-circle">
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+            <div>
+              <span class="social-platform-tag">YouTube Channel</span>
+              <h4 class="social-card-title">Plumber work 2040</h4>
+            </div>
+          </div>
+          <p class="social-card-desc">
+            Explore hands-on plumbing tutorials, sanitaryware product reviews, and real-world installation videos.
+          </p>
+          <a [href]="youtubeChannelUrl" target="_blank" rel="noopener noreferrer" class="social-cta-btn">
+            <i class="fa-brands fa-youtube me-2"></i>Visit YouTube Channel
+          </a>
+        </div>
+
+        <!-- Facebook Page Card -->
+        <div class="social-connect-card flex-fill">
+          <div class="social-card-top">
+            <div class="social-icon-circle">
+              <i class="fa-brands fa-facebook-f"></i>
+            </div>
+            <div>
+              <span class="social-platform-tag">Official Facebook Page</span>
+              <h4 class="social-card-title">Shaheen Sanitary &amp; Plumber Work</h4>
+            </div>
+          </div>
+          <p class="social-card-desc">
+            Follow our Facebook page for new stock updates, special offers, and quick messaging with our team.
+          </p>
+          <a [href]="facebookPageUrl" target="_blank" rel="noopener noreferrer" class="social-cta-btn">
+            <i class="fa-brands fa-facebook me-2"></i>Follow on Facebook
           </a>
         </div>
       </div>
     </div>
-  </section>-->
+  </section>
 
-  <!-- Promotional Parallax-like Section -->
-  <section class="parallax-promo d-flex align-items-center justify-content-center text-center text-white py-5">
-    <div class="text-content-box p-4 p-md-5 rounded-4 shadow-lg animate__animated animate__fadeInUp">
-      <h2 class="display-4 fw-bolder mb-3">Elevate Your Everyday.</h2>
-      <p class="lead mb-4">Explore exclusive collections designed for the discerning individual.</p>
-      <a routerLink="/about" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill shadow hero-cta-btn">
-        Learn More
-      </a>
+  <!-- Value Highlights -->
+  <section class="highlights-section">
+    <div class="row g-3">
+      @for (item of highlights; track item.title) {
+        <div class="col-6 col-lg-3">
+          <div class="highlight-card h-100">
+            <div class="highlight-icon">
+              <i [class]="item.icon"></i>
+            </div>
+            <h5 class="highlight-title">{{ item.title }}</h5>
+            <p class="highlight-desc">{{ item.desc }}</p>
+          </div>
+        </div>
+      }
     </div>
   </section>
 
-  <!-- Best Sellers Section -->
-  <!--<section class="py-5 bg-white shadow-sm section-padding">
-    <div class="container">
-      <h2 class="text-center mb-5 display-5 fw-bold text-dark animate__animated animate__fadeInUp">Best Sellers</h2>
-      <div id="bestSellersCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
-        <div class="carousel-inner">
-          <div class="carousel-item" [class.active]="i === 0" *ngFor="let slide of bestSellersSlides; let i = index">
-            <div class="row g-4 justify-content-center">
-              <div class="col-12 col-md-4" *ngFor="let product of slide">
-                <a [routerLink]="product.link" class="text-decoration-none">
-                  <div class="card product-card shadow-sm rounded-4 border-0 animate__animated animate__fadeInUp">
-                    <img [src]="product.image" class="card-img-top product-img" alt="{{ product.name }}">
-                    <div class="card-body text-center d-flex flex-column">
-                      <h5 class="card-title fw-bold text-dark mb-1">{{ product.name }}</h5>
-                      <p class="card-text text-muted mb-3">${{ product.price }}</p>
-                      <button class="btn btn-primary mt-auto rounded-pill product-cta-btn custom-gradient-btn">View Product</button>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#bestSellersCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#bestSellersCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <div class="bottom-cta-content">
+      <div>
+        <h3 class="mb-1">Ready to order quality sanitaryware?</h3>
+        <p class="mb-0">Browse our catalog and order in seconds with phone verification.</p>
+      </div>
+      <div class="bottom-cta-actions">
+        <a routerLink="/products" class="btn-cta-light">
+          <i class="fa-solid fa-store me-2"></i>Shop Products
+        </a>
+        <a href="https://wa.me/8801716750237" target="_blank" rel="noopener noreferrer" class="btn-cta-outline">
+          <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp Us
+        </a>
       </div>
     </div>
-  </section>-->
-
-  <!-- New Arrivals Section -->
-  <!--<section class="py-5 bg-light shadow-sm section-padding">
-    <div class="container">
-      <h2 class="text-center mb-5 display-5 fw-bold text-dark animate__animated animate__fadeInUp">New Arrivals</h2>
-      <div id="newArrivalsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
-        <div class="carousel-inner">
-          <div class="carousel-item" [class.active]="i === 0" *ngFor="let slide of newArrivalsSlides; let i = index">
-            <div class="row g-4 justify-content-center">
-              <div class="col-12 col-md-4" *ngFor="let product of slide">
-                <a [routerLink]="product.link" class="text-decoration-none">
-                  <div class="card product-card shadow-sm rounded-4 border-0 animate__animated animate__fadeInUp">
-                    <img [src]="product.image" class="card-img-top product-img" alt="{{ product.name }}">
-                    <div class="card-body text-center d-flex flex-column">
-                      <h5 class="card-title fw-bold text-dark mb-1">{{ product.name }}</h5>
-                      <p class="card-text text-muted mb-3">${{ product.price }}</p>
-                      <button class="btn btn-primary mt-auto rounded-pill product-cta-btn custom-gradient-btn">View Product</button>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#newArrivalsCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#newArrivalsCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
-      </div>
-    </div>
-  </section>-->
+  </section>
 </div>
