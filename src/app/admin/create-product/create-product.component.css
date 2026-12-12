@@ -1,8 +1,6 @@
-/* ---------------------------------------------------- */
-/* Global/Container Styling */
-/* ---------------------------------------------------- */
+/* Create Product — Centralized Design Tokens */
 .product-creation-page {
-  background-color: #f4f6f9; /* Soft background */
+  background-color: var(--color-background);
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -10,129 +8,121 @@
 }
 
 .product-form-card {
-  max-width: 900px; /* Max width for a desktop view */
+  max-width: 900px;
   width: 100%;
-  border-radius: 1rem; /* Rounded corners */
-  animation: fadeIn 0.5s ease-out; /* Smooth entrance */
+  border-radius: 1rem;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.4s ease-out;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Form Elements */
 .form-label {
   font-weight: 600;
-  color: #344767;
+  color: var(--color-text-primary);
   margin-bottom: 0.5rem;
 }
 
 .form-control, .form-select {
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
-  border: 1px solid #dee2e6;
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
   transition: all 0.2s ease;
 }
 
 .form-control:focus, .form-select:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .required::after {
   content: ' *';
-  color: #dc3545; /* Red asterisk */
+  color: var(--color-danger);
   font-weight: bold;
 }
 
-/* ---------------------------------------------------- */
-/* NGX-EDITOR (Rich Text Editor) Styling */
-/* ---------------------------------------------------- */
-
 .rich-text-editor-wrapper {
-  border: 1px solid #dee2e6;
+  border: 1.5px solid var(--color-border);
   border-radius: 0.5rem;
-  overflow: hidden; /* Contains the border and shadow */
+  overflow: hidden;
+  background-color: var(--color-card);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .rich-text-editor-wrapper:focus-within {
-  border-color: #007bff;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
-/* Style the toolbar to look modern and integrate with Bootstrap */
 :host ::ng-deep .NgxEditor {
-  /* Set the editor container to use Inter font */
   font-family: 'Inter', sans-serif !important;
+  color: var(--color-text-primary) !important;
 }
 
 :host ::ng-deep .NgxEditor__MenuItem {
-  /* Match button style to modern UI */
   border-radius: 0.25rem !important;
   transition: background-color 0.1s ease;
 }
 
 :host ::ng-deep .NgxEditor__MenuItem:hover {
-  background-color: #f0f8ff !important; /* Light blue hover */
+  background-color: var(--color-primary-light) !important;
 }
 
-/* Style the body/content area */
 :host ::ng-deep .NgxEditor__Wrapper {
-  /* Remove the default border since the wrapper handles it */
   border: none !important;
   padding: 0.5rem 1rem !important;
 }
 
 :host ::ng-deep .NgxEditor__Content {
-  min-height: 200px; /* Ensure enough space for typing */
+  min-height: 200px;
   padding: 1rem 0;
 }
 
-/* Ensure placeholder looks right */
 :host ::ng-deep .NgxEditor__Placeholder:empty:before {
-  color: #adb5bd !important;
+  color: var(--color-text-muted) !important;
   font-style: italic;
 }
 
-
-/* ---------------------------------------------------- */
-/* Image Upload Styling (Kept from previous update) */
-/* ---------------------------------------------------- */
 .file-input-hidden {
-  display: none; /* Hide the default file input */
+  display: none;
 }
 
 .file-upload-area {
-  border: 2px dashed #a0aec0;
+  border: 2px dashed var(--color-border-strong);
   border-radius: 0.75rem;
   padding: 2rem;
   text-align: center;
   cursor: pointer;
-  background-color: #ffffff;
-  transition: all 0.3s ease;
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  transition: all 0.2s ease;
 }
 
 .file-upload-area:hover {
-  border-color: #007bff;
-  background-color: #f0f8ff; /* Light blue hover background */
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
 }
 
 .file-upload-area i {
-  color: #007bff;
+  color: var(--color-primary);
 }
-
 
 .image-preview {
   position: relative;
-  width: 100px; /* Fixed size for desktop/tablet */
+  width: 100px;
   height: 100px;
   border-radius: 0.5rem;
   overflow: hidden;
-  border: 3px solid #ffffff; /* White border for lift */
-  transition: transform 0.3s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border: 3px solid var(--color-card);
+  transition: transform 0.25s ease;
+  box-shadow: var(--shadow-sm);
 }
 
 .image-preview:hover {
@@ -149,8 +139,8 @@
   position: absolute;
   top: 5px;
   right: 5px;
-  color: white;
-  background-color: #dc3545;
+  color: var(--color-text-inverse);
+  background-color: var(--color-danger);
   border-radius: 50%;
   width: 20px;
   height: 20px;
@@ -166,65 +156,38 @@
 
 .remove-image:hover {
   opacity: 1;
-  background-color: #c82333;
 }
 
 .error-border {
-  border: 2px solid #dc3545;
+  border: 2px solid var(--color-danger);
 }
 
 .error-message {
   font-weight: 500;
   border-radius: 0.5rem;
+  color: var(--color-danger);
 }
 
-/* ---------------------------------------------------- */
-/* Submit Button Styling */
-/* ---------------------------------------------------- */
 .create-btn {
   font-weight: 600;
   border-radius: 0.75rem;
   padding: 0.75rem 0;
-  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
 }
 
 .create-btn:disabled {
-  opacity: 0.6;
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
   cursor: not-allowed;
   box-shadow: none;
 }
 
-/* Pulse animation for a call to action */
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.01); }
-  100% { transform: scale(1); }
-}
-
 .create-btn:not([disabled]):hover {
-  animation: none;
-  background-color: #0069d9;
+  background-color: var(--color-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
-}
-
-/* ---------------------------------------------------- */
-/* Mobile Responsiveness (Adjusting layout for small screens) */
-/* ---------------------------------------------------- */
-@media (max-width: 575.98px) {
-  .product-form-card {
-    margin: 1rem;
-    border-radius: 0.75rem;
-  }
-
-  .card-body {
-    padding: 1.5rem !important;
-  }
-
-  /* Image previews scale down on mobile */
-  .image-preview {
-    width: 80px;
-    height: 80px;
-  }
+  box-shadow: var(--shadow-md);
 }

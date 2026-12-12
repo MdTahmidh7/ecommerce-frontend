@@ -1,69 +1,76 @@
-.container{
-  width: 100vw;
+.container {
+  width: 100%;
 }
- /*General Page Styling */
+
+/* My Orders Page — Centralized Design Tokens */
 .my-orders-container {
-  background-color: #f8f9fa;
+  background-color: var(--color-background);
   min-height: 100vh;
 }
 
-/* Card and Shadow Effects */
 .card, .order-card {
-  border: none;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   padding: 1rem;
-  background: #eceae2;
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
 }
 
 .order-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
-.filter-header-bg{
-  background: linear-gradient(45deg, #c0b39b, #aba789);
+.filter-header-bg {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .card-header {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 0.75rem 0.75rem 0 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 12px 12px 0 0;
 }
 
 /* Form and Filter Styling */
 .form-label {
-  font-weight: 500;
-  color: #495057;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .form-control, .form-select {
-  border-radius: 0.5rem;
-  transition: border-color 0.2s;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-control:focus, .form-select:focus {
-  border-color: #80bdff;
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 /* Buttons */
 .btn-primary {
-  border-radius: 0.5rem;
+  border-radius: 8px;
   font-weight: 600;
-  background: linear-gradient(45deg, #c0b39b, #aba789);
-  border: none;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
 }
 
 .btn-secondary {
-  border-radius: 0.5rem;
+  border-radius: 8px;
   font-weight: 600;
 }
 
-/* Order Grid (Responsive Layout) */
+/* Order Grid */
 .order-grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   grid-template-columns: repeat(1, 1fr);
 }
 
@@ -81,58 +88,61 @@
 
 /* Specific Card Elements */
 .order-card .card-header {
-  background-color: #e0d7b9;
-  font-weight: bold;
-  padding: .5rem;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  padding: 0.65rem 0.9rem;
 }
 
 .order-card .card-body strong {
-  color: #34495e;
+  color: var(--color-text-primary);
 }
 
 /* Badges */
 .badge {
   font-size: 0.75rem;
-  padding: 0.5em 0.8em;
+  padding: 0.45em 0.8em;
   border-radius: 1rem;
   font-weight: 600;
 }
 
 /* Empty State */
 .empty-state {
-  background-color: #fff;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-secondary);
 }
 
 .empty-state img {
-  filter: grayscale(1);
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 /* Pagination */
 .pagination {
-  --bs-pagination-border-radius: 0.5rem;
+  --bs-pagination-border-radius: 8px;
 }
 
 .page-link {
-  color: #0d6efd;
+  color: var(--color-primary);
+  background-color: var(--color-card);
   font-weight: 500;
   margin: 0 0.25rem;
-  border: 1px solid #dee2e6;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s, color 0.2s;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .page-item.active .page-link {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
-  color: white;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
   z-index: 1;
 }
 
 .page-item.disabled .page-link {
-  color: #6c757d;
+  color: var(--color-disabled-text);
   cursor: not-allowed;
-  background-color: #e9ecef;
+  background-color: var(--color-disabled-bg);
 }

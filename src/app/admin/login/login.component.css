@@ -1,156 +1,91 @@
-/*
+/* Admin Login — Centralized Design Tokens */
 .admin-login-container {
-  background: linear-gradient(to right, #f8f9fa, #e9ecef);
-}
-
-.card {
-  border: none;
-}
-
-.otp-input {
-  width: 40px;
-  height: 50px;
-  font-size: 1.5rem;
-  border-radius: 0.5rem;
-  border: 1px solid #ced4da;
-}
-
-.otp-input:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
-}
-
-.btn-primary {
-  transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-  background-color: #0b5ed7;
-}
-
-.modal-content {
-  padding: 1.5rem;
-}
-
-@media (max-width: 576px) {
-  .otp-input {
-    width: 35px;
-    height: 45px;
-    font-size: 1.2rem;
-  }
-}
-*/
-
-
-  /* 1. Global/Container Styles */
-body {
-  /* Bright, subtle background for the entire page */
-  background-color: #f7f9fd;
-  color: #343a40; /* Dark text */
-}
-
-/* Define the light futuristic accent color */
-:root {
-  /* Use a rich, deep blue for a high-tech/clean look */
-  --accent-color: #007bff; /* Standard Bootstrap Blue, or a custom one like #0056b3 */
-  --card-bg: #ffffff; /* Pure white card background */
-}
-
-.admin-login-container {
-  /* The col-xl-5 in the HTML already restricts width,
-     but setting the card's container is key for mobile-first centering. */
   min-height: 100vh;
+  background-color: var(--color-background);
 }
 
-/* 2. Card Styling */
 .card-light-futuristic {
-  background-color: var(--card-bg);
-  border: 1px solid rgba(0, 123, 255, 0.1);
-  /* Soft, subtle shadow for elevation */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease-in-out;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  border-radius: 16px;
+  transition: box-shadow 0.25s ease;
 }
-/* Focus on Mobile/Small Screen Experience */
+
 @media (max-width: 768px) {
   .card-light-futuristic {
-    /* Remove extra padding on the outside for a clean mobile edge-to-edge look */
     padding: 2rem 1.5rem !important;
   }
 }
 
-
-/* Adjust text for visibility on light background */
 .text-accent {
-  color: var(--accent-color) !important;
-  text-shadow: 0 0 5px rgba(0, 123, 255, 0.2); /* Soft blue glow */
+  color: var(--color-primary) !important;
 }
+
 .text-accent-link {
-  color: var(--accent-color) !important;
+  color: var(--color-primary) !important;
 }
+
 .text-accent-link:hover {
-  color: #0056b3 !important;
+  color: var(--color-primary-hover) !important;
 }
 
-
-/* 3. Input Fields */
 .light-futuristic-input {
-  background-color: #f0f4f8; /* Very light gray/blue background for inputs */
-  border: 1px solid #dcdfe6; /* Light border */
-  color: #343a40;
-  height: 3rem; /* Taller inputs for mobile tap target */
-  transition: all 0.3s ease;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-primary);
+  height: 3rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
 .light-futuristic-input:focus {
-  background-color: #ffffff;
-  border-color: var(--accent-color);
-  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); /* Accent glow on focus */
+  background-color: var(--color-card-hover);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
-/* 4. Light Glow Button (Primary Action) */
 .light-glow-btn {
-  background-color: var(--accent-color);
+  background-color: var(--color-primary);
   border: none;
-  color: #252222;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  /* Soft glow effect for the button */
-  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
-  transition: all 0.3s ease;
+  color: var(--color-text-inverse);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
 }
 
 .light-glow-btn:hover:not(:disabled) {
-  color: white;
-  background-color: #0056b3;
-  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.6);
-  transform: translateY(-2px);
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .light-glow-btn:disabled {
-  opacity: 0.7;
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
   box-shadow: none;
 }
 
-
-/* 5. OTP Modal Specifics */
 .light-otp-field {
   width: 45px;
   height: 45px;
   font-size: 1.25rem;
-  font-weight: bold;
-  background-color: #f0f4f8;
-  border: 1px solid #dcdfe6;
-  color: var(--accent-color);
-  caret-color: var(--accent-color);
+  font-weight: 700;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-primary);
+  caret-color: var(--color-primary);
   transition: all 0.2s ease;
 }
+
 .light-otp-field:focus {
-  border-color: var(--accent-color);
-  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
-  background-color: #ffffff;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  background-color: var(--color-card-hover);
 }
 
-/* Mobile Responsiveness for OTP inputs */
 @media (max-width: 576px) {
   .light-otp-field {
     width: 38px;
@@ -158,4 +93,3 @@ body {
     font-size: 1rem;
   }
 }
-

@@ -1,4 +1,67 @@
-/* Global styles for the e-commerce application */
+/* ==========================================================================
+   Centralized Design Token System — Shaheen Sanitary
+   Single Source of Truth for Colors, Surfaces, Typography & Interactive States
+   ========================================================================== */
+
+:root {
+  /* Primary Brand Scale (Deep Teal / Ceramic Blue-Green) */
+  --color-primary: #176B62;
+  --color-primary-hover: #12574F;
+  --color-primary-light: #DFECE9;
+  --color-primary-dark: #103B38;
+
+  /* Secondary (Muted Slate) */
+  --color-secondary: #475569;
+  --color-secondary-hover: #334155;
+  --color-secondary-light: #E4EAE8;
+
+  /* Accent (Muted Warm Amber) */
+  --color-accent: #D69B43;
+  --color-accent-hover: #B87F2B;
+  --color-accent-light: #FBF3E4;
+
+  /* Layered Backgrounds & Surfaces */
+  --color-background: #EDF2F0;
+  --color-surface: #E2E9E7;
+  --color-card: #F9FBFA;
+  --color-card-hover: #FFFFFF;
+
+  /* Typography */
+  --color-text-primary: #1E2E2D;
+  --color-text-secondary: #435654;
+  --color-text-muted: #5D706D;
+  --color-text-inverse: #F3F6F5;
+
+  /* Borders & Dividers */
+  --color-border: #CFDAD7;
+  --color-border-strong: #B8C8C4;
+
+  /* Status Colors (WCAG AA Compliant) */
+  --color-success: #167956;
+  --color-success-soft: #DFF3EC;
+  --color-warning: #9A5D0A;
+  --color-warning-soft: #FDF1DC;
+  --color-danger: #B83B3B;
+  --color-danger-soft: #FCE8E8;
+  --color-info: #2B6CB0;
+  --color-info-soft: #E3EFFB;
+
+  /* Interactive States & Elevation */
+  --color-disabled-bg: #D7E0DD;
+  --color-disabled-text: #667875;
+  --color-focus: #176B62;
+  --color-focus-ring: rgba(23, 107, 98, 0.22);
+  --shadow-sm: 0 2px 8px rgba(16, 59, 56, 0.06);
+  --shadow-md: 0 8px 22px rgba(16, 59, 56, 0.09);
+  --shadow-lg: 0 16px 36px rgba(16, 59, 56, 0.14);
+
+  /* Bootstrap Token Alignment */
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-text-primary);
+  --bs-primary: var(--color-primary);
+  --bs-secondary: var(--color-secondary);
+  --bs-border-color: var(--color-border);
+}
 
 /* Reset and base styles */
 * {
@@ -7,47 +70,155 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Poppins', sans-serif;
-  color: #333;
-  background-color: #f8f9fa;
-  overflow-x: hidden;
-}
-
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  overflow-x: hidden;
+}
+
+/* Accessible focus indicator */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 /* Common utility classes */
 .text-gradient {
-  background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-primary);
 }
 
 .shadow-custom {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
 }
 
-/* Enhance Bootstrap components */
+/* Global Bootstrap Component Harmonization */
 .btn {
   border-radius: 8px;
   font-weight: 500;
-  padding: 0.6rem 1.5rem;
-  transition: all 0.3s ease;
+  padding: 0.55rem 1.25rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-text-inverse) !important;
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-primary:focus:not(:disabled) {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+  color: var(--color-text-inverse) !important;
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-disabled-bg) !important;
+  border-color: var(--color-disabled-bg) !important;
+  color: var(--color-disabled-text) !important;
+  opacity: 1 !important;
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: var(--color-text-inverse) !important;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-secondary-hover) !important;
+  border-color: var(--color-secondary-hover) !important;
+}
+
+.btn-outline-primary {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-primary:hover:not(:disabled) {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-inverse) !important;
 }
 
 .card {
-  border: none;
-  border-radius: 15px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--color-card);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: 8px;
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--color-card-hover);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  color: var(--color-text-primary);
+}
+
+.form-label {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.modal-content {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+.table {
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.table thead th {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border-bottom: 1.5px solid var(--color-border-strong);
+}
+
+.pagination .page-link {
+  color: var(--color-primary);
+  background-color: var(--color-card);
+  border-color: var(--color-border);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.pagination .page-link:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
 }
 
 /* Custom scrollbar */
@@ -56,185 +227,22 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--color-surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+  background: var(--color-secondary);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(45deg, #5a0cb0 0%, #1565e0 100%);
+  background: var(--color-primary);
 }
 
-/* Animation utilities */
 .hover-scale {
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .hover-scale:hover {
-  transform: scale(1.05);
-}
-
-/* You can add more global styles below */
-
-/* Footer Styles */
-.footer-gradient {
-  background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
-  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
-  position: relative;
-  overflow: hidden;
-}
-
-.footer-heading {
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  position: relative;
-  display: inline-block;
-  margin-bottom: 1.5rem;
-}
-
-.footer-heading::after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 40px;
-  height: 3px;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 3px;
-}
-
-.footer-text {
-  opacity: 0.8;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.footer-links {
-  padding-left: 0;
-}
-
-.footer-links li {
-  margin-bottom: 0.5rem;
-}
-
-.footer-link {
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: none;
-  transition: all 0.3s ease;
-  position: relative;
-  padding-left: 0;
-  display: inline-block;
-}
-
-.footer-link::before {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: white;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
-}
-
-.footer-link:hover {
-  color: white;
-  transform: translateX(5px);
-}
-
-.footer-link:hover::before {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.social-icon {
-  color: rgba(255, 255, 255, 0.8);
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.social-icon:hover {
-  color: white;
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-3px);
-}
-
-.footer-divider {
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.2);
-  margin: 2rem 0;
-}
-
-.copyright {
-  font-size: 0.9rem;
-  opacity: 0.7;
-}
-
-@media (max-width: 767px) {
-  .footer-heading {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .footer-heading::after {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .footer-links {
-    text-align: center;
-  }
-
-  .footer-link:hover {
-    transform: translateX(0);
-  }
-
-  .social-icon {
-    margin: 0 5px;
-  }
-}
-
-/* Global Modal Styles for Checkout & OTP */
-.checkout-modal-window .modal-dialog {
-  max-width: 520px;
-  margin: 1.25rem auto;
-}
-
-.checkout-modal-window .modal-content {
-  border: none;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
-  background: #ffffff;
-}
-
-@media (max-width: 576px) {
-  .checkout-modal-window .modal-dialog {
-    margin: 0.5rem auto;
-    max-width: calc(100% - 1rem);
-  }
-}
-
-.otp-modal-window .modal-dialog {
-  max-width: 380px;
-  margin: 1.5rem auto;
-}
-
-@media (max-width: 576px) {
-  .otp-modal-window .modal-dialog {
-    margin: 1rem auto;
-    max-width: calc(100% - 1.5rem);
-  }
+  transform: scale(1.03);
 }

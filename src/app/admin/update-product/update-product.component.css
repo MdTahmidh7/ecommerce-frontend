@@ -1,26 +1,22 @@
-/* Inherit all styles from the create component for consistency */
-
-/* ---------------------------------------------------- */
-/* Update-Specific Styles */
-/* ---------------------------------------------------- */
-
+/* Update Product — Centralized Design Tokens */
 .update-btn {
-  /* Use Bootstrap Warning (Yellow/Orange) color for Update */
-  background-color: #ffc107 !important;
-  border-color: #ffc107 !important;
-  color: #212529 !important; /* Dark text for contrast */
-  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-text-primary) !important;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
 }
 
 .update-btn:not([disabled]):hover {
-  background-color: #e0a800 !important;
-  border-color: #e0a800 !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 193, 7, 0.3);
+  background-color: var(--color-accent-hover) !important;
+  border-color: var(--color-accent-hover) !important;
+  color: var(--color-text-inverse) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .new-image-border {
-  border: 3px solid #198754; /* Highlight new images with green border */
+  border: 3px solid var(--color-success);
 }
 
 .new-badge {
