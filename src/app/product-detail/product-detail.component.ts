@@ -212,7 +212,6 @@ export class ProductDetailComponent implements OnInit {
     const productId = this.product?.id || 0;
     const quantity = this.quantity;
     const price = this.product?.price || 0;
-    const totalPrice = price * quantity;
 
     this.pendingOrderPayload = {
       districtName: formValues.districtName,
@@ -221,7 +220,7 @@ export class ProductDetailComponent implements OnInit {
       orderItems: [{
         productId: productId,
         quantity: quantity,
-        price: totalPrice
+        price: price
       }]
     };
 
@@ -300,7 +299,6 @@ export class ProductDetailComponent implements OnInit {
     const productId = this.product?.id || 0;
     const quantity = this.quantity;
     const price = this.product?.price || 0;
-    const totalPrice = price * quantity;
 
     const orderRequest: CreateOrderRequest = {
       districtName: formVal.districtName,
@@ -310,7 +308,7 @@ export class ProductDetailComponent implements OnInit {
       orderItems: [{
         productId: productId,
         quantity: quantity,
-        price: totalPrice
+        price: price
       }]
     };
 
