@@ -75,25 +75,7 @@ export class MyOrdersComponent implements OnInit {
         this.loading = false;
       },
       error: (error) => {
-        // Handle error appropriately
-        let errorMessage = 'An unexpected error occurred.';
-        if (error && error.error) {
-          // If the error body is already a JSON object
-          if (typeof error.error === 'object' && error.error.message) {
-            errorMessage = error.error.message;
-          }
-          // If the error body is a JSON string, attempt to parse it
-          else if (typeof error.error === 'string') {
-            try {
-              const parsedError = JSON.parse(error.error);
-              if (parsedError.message) {
-                errorMessage = parsedError.message;
-              }
-            } catch (e) {
-              console.error('Failed to parse error response:', e);
-            }
-          }
-        }
+        const errorMessage = this.alertService.extractErrorMessage(error, 'Failed to load orders.');
         this.alertService.error('Error', errorMessage);
         this.loading = false;
       }

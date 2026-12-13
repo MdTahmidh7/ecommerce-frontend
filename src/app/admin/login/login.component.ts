@@ -62,8 +62,8 @@ export class AdminLoginComponent implements OnInit {
           });
         },
         error: (error) => {
-          this.errorMessage = error?.error?.message || 'Login failed. Please try again.';
-          this.alertService.error('Error', this.errorMessage as any);
+          this.errorMessage = this.alertService.extractErrorMessage(error, 'Login failed. Please try again.');
+          this.alertService.error('Login Failed', this.errorMessage);
           this.loading = false;
         },
         complete: () => {
@@ -84,8 +84,8 @@ export class AdminLoginComponent implements OnInit {
           this.router.navigate(['/admin/create-product']);
         },
         error: (error) => {
-          this.errorMessage = error?.error?.message || 'OTP verification failed.';
-          this.alertService.error('Error', this.errorMessage as any);
+          this.errorMessage = this.alertService.extractErrorMessage(error, 'OTP verification failed.');
+          this.alertService.error('Verification Failed', this.errorMessage);
         },
         complete: () => {
           this.loading = false;

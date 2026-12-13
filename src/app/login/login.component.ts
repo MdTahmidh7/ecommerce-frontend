@@ -134,25 +134,8 @@ export class LoginComponent implements OnInit {
           );
         },
         error: (error) => {
-          let errorMessage = 'An unexpected error occurred.';
-          if (error && error.error) {
-            // If the error body is already a JSON object
-            if (typeof error.error === 'object' && error.error.message) {
-              errorMessage = error.error.message;
-            }
-            // If the error body is a JSON string, attempt to parse it
-            else if (typeof error.error === 'string') {
-              try {
-                const parsedError = JSON.parse(error.error);
-                if (parsedError.message) {
-                  errorMessage = parsedError.message;
-                }
-              } catch (e) {
-                console.error('Failed to parse error response:', e);
-              }
-            }
-          }
-          this.alertService.error('Error', errorMessage);
+          const errorMessage = this.alertService.extractErrorMessage(error, 'An unexpected error occurred.');
+          this.alertService.error('Login Failed', errorMessage);
           this.loading = false;
         },
         complete: () => {

@@ -77,11 +77,17 @@ export class AuthService {
         } else {
           // Backend returned an unsuccessful response code
           console.error(`Backend returned code ${error.status}, body was: `, error.error);
-          if (error.status === 400) {
-            errorMessage = 'Invalid OTP. Please try again.';
-          } else if (error.error && error.error.message) {
-            // Assuming your backend sends an error message in the response body
+          if (error.error && typeof error.error === 'object' && error.error.message) {
             errorMessage = error.error.message;
+          } else if (typeof error.error === 'string') {
+            try {
+              const parsed = JSON.parse(error.error);
+              errorMessage = parsed?.message || error.error;
+            } catch {
+              errorMessage = error.error || 'OTP verification failed.';
+            }
+          } else if (error.status === 400) {
+            errorMessage = 'Invalid or expired OTP. Please try again.';
           } else if (error.statusText) {
             errorMessage = `OTP verification failed: ${error.statusText}`;
           }

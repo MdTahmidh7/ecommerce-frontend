@@ -246,3 +246,49 @@ body {
 .hover-scale:hover {
   transform: scale(1.03);
 }
+
+/* Compact Modern SweetAlert2 Toasts & Modals */
+.compact-swal-toast {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-md) !important;
+  padding: 0.65rem 0.9rem !important;
+  font-size: 0.86rem !important;
+}
+
+.compact-swal-toast .swal2-title {
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+.compact-swal-toast .swal2-html-container {
+  font-size: 0.82rem !important;
+  color: var(--color-text-secondary) !important;
+  margin: 2px 0 0 !important;
+}
+
+.compact-swal-modal {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.compact-swal-modal .swal2-title {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+}
+
+.compact-swal-modal .swal2-html-container {
+  font-size: 0.88rem !important;
+  color: var(--color-text-secondary) !important;
+  margin-top: 0.4rem !important;
+}
+
+.compact-swal-btn {
+  border-radius: 8px !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+}
