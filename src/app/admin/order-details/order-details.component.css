@@ -104,15 +104,18 @@
 .order-title-wrap {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
+  width: 100%;
+  flex-wrap: nowrap;
 }
 
 .order-title {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 700;
   margin: 0;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .order-date-pill {
@@ -120,10 +123,11 @@
   align-items: center;
   gap: 5px;
   background-color: rgba(255, 255, 255, 0.14);
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 6px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--color-primary-light);
+  white-space: nowrap;
 }
 
 .order-subtitle {
@@ -202,7 +206,7 @@
 .detail-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   font-size: 0.88rem;
 }
@@ -214,10 +218,78 @@
   flex-shrink: 0;
 }
 
+.detail-value-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
 .detail-value {
   color: var(--color-text-primary);
   text-align: right;
   word-break: break-word;
+}
+
+.copy-all-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--color-primary-light);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-primary-dark);
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.copy-all-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+}
+
+.copy-all-btn.copied,
+.copy-icon-btn.copied {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.copy-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.copy-icon-btn:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.address-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 
 .phone-link {
@@ -499,11 +571,16 @@
   }
 
   .order-title {
-    font-size: 1.25rem;
+    font-size: 1.12rem;
+  }
+
+  .order-date-pill {
+    font-size: 0.72rem;
+    padding: 3px 7px;
   }
 
   .order-hero-banner {
-    padding: 1rem;
+    padding: 0.9rem 1rem;
   }
 
   .action-buttons-wrap {
