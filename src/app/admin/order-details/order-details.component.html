@@ -6,7 +6,7 @@
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      <span>Back to Orders</span>
+      <span>Back</span>
     </button>
     <div class="status-badge" [ngClass]="'status-' + orderDetails.status.toLowerCase()">
       <span class="status-dot"></span>
@@ -29,7 +29,6 @@
           {{ orderDetails.creationDate | date:'MMM dd, yyyy • h:mm a' }}
         </span>
       </div>
-      <p class="order-subtitle">Review customer shipping address, order items, and manage status.</p>
     </div>
   </div>
 
