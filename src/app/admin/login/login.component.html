@@ -120,38 +120,63 @@
   </div>
 
   <ng-template #otpModal let-modal>
-    <div class="modal-content card-light-futuristic rounded-4 border-0 shadow-lg">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold text-dark">ENTER VERIFICATION KEY</h5>
-        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('cancel')"></button>
-      </div>
-      <div class="modal-body pt-2">
-        <p class="text-muted text-center">6-Digit Code Transmitted to Designated ID.</p>
+    <div class="otp-modal-container">
+      <button type="button" class="btn-close otp-close-btn" aria-label="Close" (click)="modal.dismiss('cancel')"></button>
 
-        <div class="d-flex justify-content-center gap-2 mb-4">
+      <div class="otp-header text-center">
+        <div class="otp-ring-wrapper mx-auto mb-2" [class.ring-urgent]="countdown <= 15">
+          <svg class="otp-ring-svg" viewBox="0 0 44 44">
+            <circle class="otp-ring-bg" cx="22" cy="22" r="18"></circle>
+            <circle
+              class="otp-ring-progress"
+              cx="22"
+              cy="22"
+              r="18"
+              [style.stroke-dashoffset]="getCountdownOffset()"
+            ></circle>
+          </svg>
+          <span class="otp-ring-text">{{ countdown }}s</span>
+        </div>
+
+        <h5 class="otp-title">Admin Verification</h5>
+        <p class="otp-subtitle">
+          Sent to <span class="otp-phone-badge">{{ loginForm.get('phoneNumber')?.value }}</span>
+        </p>
+      </div>
+
+      <div class="otp-body">
+        <div class="otp-input-container" (paste)="onOtpPaste($event)">
           <input
             *ngFor="let i of [0, 1, 2, 3, 4, 5]; let idx = index"
             #otpInput
-            type="text"
+            type="tel"
+            inputmode="numeric"
+            pattern="[0-9]*"
             maxlength="1"
-            class="form-control text-center light-otp-field"
+            class="otp-digit-box"
             (input)="onOtpChange($event, idx)"
+            (keydown)="onOtpKeyDown($event, idx)"
             [attr.id]="'otp-input-' + idx"
           >
         </div>
 
-        <div class="text-center small">
-          <span class="text-muted">No Transmission Received?</span>
-          <a href="#" (click)="resendOTP()" [ngClass]="{'text-muted': resendDisabled, 'text-accent-link': !resendDisabled}" class="fw-bold text-decoration-none ms-1">
-            Re-Transmit Key
-          </a>
-          <span *ngIf="resendDisabled" class="text-muted">({{ countdown }}s)</span>
+        <div class="text-center small mt-2">
+          <span class="text-muted">Didn't receive the code?</span>
+          <button
+            type="button"
+            class="btn btn-link p-0 fw-bold small text-decoration-none ms-1 resend-btn"
+            (click)="resendOTP()"
+            [disabled]="resendDisabled"
+          >
+            Resend OTP
+          </button>
         </div>
       </div>
-      <div class="modal-footer border-0 pt-0">
-        <button type="button" class="btn btn-outline-secondary rounded-pill" (click)="modal.dismiss('cancel')">Cancel</button>
-        <button type="button" class="btn light-glow-btn rounded-pill" (click)="verifyOTP()" [disabled]="otp.length !== 6">
-          <i class="fa-solid fa-check me-1"></i>CONFIRM KEY
+
+      <div class="otp-footer">
+        <button type="button" class="otp-cancel-btn" (click)="modal.dismiss('cancel')">Cancel</button>
+        <button type="button" class="otp-submit-btn" (click)="verifyOTP()" [disabled]="otp.length !== 6">
+          Verify &amp; Access
         </button>
       </div>
     </div>

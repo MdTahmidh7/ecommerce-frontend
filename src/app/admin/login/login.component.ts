@@ -49,12 +49,16 @@ export class AdminLoginComponent implements OnInit {
 
       this.authService.login(name, phoneNumber).subscribe({
         next: () => {
+          this.otp = '';
+          this.countdown = this.maxCountdown;
+          this.resendDisabled = true;
+          this.errorMessage = null;
           this.startCountdown();
           this.modalService.open(modal, {
-            size: 'md',
             backdrop: 'static',
             centered: true,
-            keyboard: false
+            keyboard: false,
+            windowClass: 'otp-modal-window'
           });
         },
         error: (error) => {
@@ -92,15 +96,51 @@ export class AdminLoginComponent implements OnInit {
 
   onOtpChange(event: Event, index: number): void {
     const input = event.target as HTMLInputElement;
-    this.otpInputs.toArray()[index].nativeElement.value = input.value;
+    const numeric = input.value.replace(/\D/g, '');
+    input.value = numeric ? numeric.slice(-1) : '';
+    const inputsArray = this.otpInputs.toArray();
+    inputsArray[index].nativeElement.value = input.value;
 
-    this.otp = this.otpInputs.toArray().map(el => el.nativeElement.value).join('');
+    this.otp = inputsArray.map(el => el.nativeElement.value).join('');
 
-    // Focus next input if available
-    const nextInput = this.otpInputs.toArray()[index + 1];
+    const nextInput = inputsArray[index + 1];
     if (input.value && nextInput) {
       nextInput.nativeElement.focus();
+      nextInput.nativeElement.select();
     }
+  }
+
+  onOtpKeyDown(event: KeyboardEvent, index: number): void {
+    const input = event.target as HTMLInputElement;
+    const inputsArray = this.otpInputs.toArray();
+    if (event.key === 'Backspace' && (!input.value || input.value === '') && index > 0) {
+      inputsArray[index - 1].nativeElement.focus();
+      inputsArray[index - 1].nativeElement.select();
+    }
+  }
+
+  onOtpPaste(event: ClipboardEvent): void {
+    event.preventDefault();
+    const digits = (event.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+    if (digits && this.otpInputs) {
+      const inputsArray = this.otpInputs.toArray();
+      digits.split('').forEach((digit, idx) => {
+        if (inputsArray[idx]) {
+          inputsArray[idx].nativeElement.value = digit;
+        }
+      });
+      this.otp = inputsArray.map(el => el.nativeElement.value).join('');
+      const lastIdx = Math.min(digits.length, 5);
+      if (inputsArray[lastIdx]) {
+        inputsArray[lastIdx].nativeElement.focus();
+      }
+    }
+  }
+
+  getCountdownOffset(): number {
+    const circumference = 113.1;
+    if (!this.maxCountdown) return 0;
+    return circumference * (1 - Math.max(0, this.countdown) / this.maxCountdown);
   }
 
 
@@ -114,6 +154,7 @@ export class AdminLoginComponent implements OnInit {
   }
 
   startCountdown(): void {
+    clearInterval(this.countdownInterval);
     this.countdownInterval = setInterval(() => {
       this.countdown--;
       if (this.countdown <= 0) {

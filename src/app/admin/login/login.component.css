@@ -68,28 +68,192 @@
   box-shadow: none;
 }
 
-.light-otp-field {
-  width: 45px;
-  height: 45px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  background-color: var(--color-surface);
-  border: 1.5px solid var(--color-border);
-  color: var(--color-primary);
-  caret-color: var(--color-primary);
-  transition: all 0.2s ease;
-}
-
-.light-otp-field:focus {
-  border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px var(--color-focus-ring);
-  background-color: var(--color-card-hover);
+/* Compact Mobile-First OTP Modal */
+::ng-deep .otp-modal-window .modal-dialog {
+  max-width: 345px !important;
+  margin: 1rem auto !important;
 }
 
 @media (max-width: 576px) {
-  .light-otp-field {
-    width: 38px;
-    height: 38px;
-    font-size: 1rem;
+  ::ng-deep .otp-modal-window .modal-dialog {
+    max-width: 335px !important;
+    width: 94% !important;
+    margin: 0.75rem auto !important;
   }
+}
+
+::ng-deep .otp-modal-window .modal-content {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-lg) !important;
+  overflow: hidden !important;
+  background-color: var(--color-card) !important;
+}
+
+.otp-modal-container {
+  background-color: var(--color-card);
+  padding: 16px 16px 14px;
+  position: relative;
+}
+
+.otp-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  opacity: 0.55;
+}
+
+.otp-ring-wrapper {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.otp-ring-svg {
+  width: 46px;
+  height: 46px;
+  transform: rotate(-90deg);
+}
+
+.otp-ring-bg {
+  fill: none;
+  stroke: var(--color-primary-light);
+  stroke-width: 3.5;
+}
+
+.otp-ring-progress {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 113.1;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+.otp-ring-wrapper.ring-urgent .otp-ring-progress {
+  stroke: var(--color-danger);
+}
+
+.otp-ring-wrapper.ring-urgent .otp-ring-text {
+  color: var(--color-danger);
+  animation: pulseTick 1s ease-in-out infinite;
+}
+
+@keyframes pulseTick {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.otp-ring-text {
+  position: absolute;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.otp-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 2px;
+}
+
+.otp-subtitle {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 12px;
+}
+
+.otp-phone-badge {
+  display: inline-block;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.otp-input-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  max-width: 286px;
+  margin: 0 auto;
+}
+
+.otp-digit-box {
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
+  line-height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  caret-color: var(--color-primary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.otp-digit-box:focus {
+  background-color: var(--color-card-hover);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  outline: none;
+}
+
+.resend-btn {
+  color: var(--color-primary);
+}
+
+.resend-btn:disabled {
+  color: var(--color-text-muted);
+}
+
+.otp-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.otp-cancel-btn {
+  flex: 0 0 90px;
+  height: 38px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.otp-submit-btn {
+  flex: 1;
+  height: 38px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.otp-submit-btn:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.otp-submit-btn:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
 }

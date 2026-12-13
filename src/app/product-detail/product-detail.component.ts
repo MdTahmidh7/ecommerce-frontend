@@ -497,6 +497,12 @@ export class ProductDetailComponent implements OnInit {
     // You can now check this.otp.length here to disable/enable the button
   }
 
+  getCountdownOffset(): number {
+    const circumference = 113.1;
+    if (!this.maxCountdown) return 0;
+    return circumference * (1 - Math.max(0, this.countdown) / this.maxCountdown);
+  }
+
   startCountdown() {
     this.countdownInterval = setInterval(() => {
       this.countdown--;
