@@ -20,6 +20,7 @@ export class MyOrdersComponent implements OnInit {
   orderSummaries: OrderSummary[] = [];
   loading: boolean = true;
   error: string | null = null;
+  showFilters: boolean = false;
 
   // Filter properties
   fromDate: string | null = null;
@@ -101,7 +102,16 @@ export class MyOrdersComponent implements OnInit {
 
   applyFilters(): void {
     this.currentPage = 0; // Reset to the first page on new filter
+    this.showFilters = false;
     this.fetchOrders();
+  }
+
+  toggleFilters(): void {
+    this.showFilters = !this.showFilters;
+  }
+
+  hasActiveFilters(): boolean {
+    return !!(this.fromDate || this.toDate || this.selectedStatus !== 'ALL' || this.selectedCategory !== 'ALL');
   }
 
   resetFilters(): void {

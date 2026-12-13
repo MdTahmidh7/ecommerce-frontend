@@ -7,5 +7,6 @@ export interface OrderSummary {
   creationDate: string;  // ISO timestamp string
   productCount: number;
   productId: number;
+  productName?: string;
   itemsSummary: string;
 }
