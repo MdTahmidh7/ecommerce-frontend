@@ -75,18 +75,31 @@ export class ProductDetailComponent implements OnInit {
     this.checkoutForm = this.fb.group({
       name: ['', [
         Validators.required,
-        Validators.minLength(2)
+        Validators.minLength(2),
+        Validators.maxLength(50),
+        Validators.pattern(/^[a-zA-Z0-9 ]+$/)
       ]],
       phoneNumber: ['', [
         Validators.required,
-        Validators.pattern('^(?:\\+88|88)?01[3-9]\\d{8}$'),
-        Validators.maxLength(11)
+        Validators.minLength(11),
+        Validators.maxLength(11),
+        Validators.pattern(/^01[3-9][0-9]{8}$/)
       ]],
-      districtName: ['', Validators.required],
-      upazilaName: ['', Validators.required],
-      address: ['', Validators.required]
+      districtName: ['', [Validators.required, Validators.maxLength(50)]],
+      upazilaName: ['', [Validators.required, Validators.maxLength(50)]],
+      address: ['', [Validators.required, Validators.maxLength(250)]]
     });
 
+  }
+
+  onPhoneInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const digits = input.value.replace(/\D/g, '').slice(0, 11);
+    if (input.value !== digits) {
+      input.value = digits;
+    }
+    this.checkoutForm.get('phoneNumber')?.setValue(digits, { emitEvent: true });
+    this.checkoutForm.get('phoneNumber')?.markAsDirty();
   }
 
   ngOnInit(): void {

@@ -1,152 +1,98 @@
-<div class="">
+<div class="auth-page-container">
   <div class="login-wrapper">
-    <!-- Background Animation -->
-    <!-- Login Card -->
     <div class="login-card">
-      <div class="card-header">
+      <!-- Header -->
+      <div class="auth-card-header">
         <div class="logo-container">
           <div class="logo-icon">
-            <i class="fas fa-shopping-bag"></i>
+            <i class="fa-solid fa-droplet"></i>
           </div>
-          <h1 class="brand-title">Shaheen Sanitary</h1>
+          <div>
+            <h1 class="brand-title">Shaheen Sanitary</h1>
+            <p class="login-subtitle">Sign in with your name &amp; phone number</p>
+          </div>
         </div>
-        <h2 class="login-title">Welcome Back!</h2>
-        <p class="login-subtitle">Sign in to your account to continue</p>
       </div>
 
-      <div class="card-body">
-        <!-- Alert Messages -->
-        <div class="alert alert-success animate__animated animate__fadeIn" *ngIf="successMessage">
-          <i class="fas fa-check-circle"></i>
-          {{ successMessage }}
+      <!-- Body -->
+      <div class="auth-card-body">
+        <div class="alert alert-success mb-3" *ngIf="successMessage">
+          <i class="fas fa-check-circle me-2"></i>{{ successMessage }}
         </div>
 
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit(content)" class="login-form" novalidate>
-
-          <!--Name Input-->
+          <!-- Name Input -->
           <div class="input-group-custom">
-            <label for="phoneNo" class="form-label-custom">Name</label>
-            <div class="input-wrapper" [class.has-error]="isFieldInvalid('name')" [class.has-success]="isFieldValid('name')">
-              <div class="input-icon px-1">
-                <i class="fas fa-user"></i>
-              </div>
+            <label for="name" class="form-label-custom">Name</label>
+            <div class="input-field-box" [class.has-error]="isFieldInvalid('name')" [class.has-success]="isFieldValid('name')">
+              <span class="field-icon"><i class="fas fa-user"></i></span>
               <input
                 type="text"
-                class="form-control-custom"
+                class="field-input"
                 id="name"
+                maxlength="50"
                 formControlName="name"
-                placeholder="Enter your name"
-                [class.is-invalid]="isFieldInvalid('name')"
-                [class.is-valid]="isFieldValid('name')"
+                placeholder="Enter your full name"
               />
-
-              <div class="validation-icon" *ngIf="isFieldValid('name')">
-                <i class="fas fa-check"></i>
-              </div>
+              <span class="validation-icon" *ngIf="isFieldValid('name')">
+                <i class="fas fa-check-circle"></i>
+              </span>
             </div>
-
-            <!-- phoneNo Error Messages -->
-            <div class="input-error animate__animated animate__fadeInUp" *ngIf="loginForm.get('name')?.touched && loginForm.get('name')?.errors">
+            <div class="input-error" *ngIf="loginForm.get('name')?.touched && loginForm.get('name')?.errors">
               <i class="fas fa-exclamation-circle"></i>
-              <span *ngIf="loginForm.get('name')?.errors?.['required']">Name is required</span>
-              <span *ngIf="loginForm.get('name')?.errors?.['minlength']">Min length is 2 character.</span>
+              <span *ngIf="loginForm.get('name')?.errors?.['required']">Name is required.</span>
+              <span *ngIf="loginForm.get('name')?.errors?.['minlength']">Minimum 2 characters required.</span>
+              <span *ngIf="loginForm.get('name')?.errors?.['maxlength']">Name cannot exceed 50 characters.</span>
               <span *ngIf="loginForm.get('name')?.errors?.['pattern']">Special characters are not allowed.</span>
             </div>
           </div>
 
-          <!-- Mobile Input -->
+          <!-- Phone Input -->
           <div class="input-group-custom">
             <label for="phoneNo" class="form-label-custom">Phone Number</label>
-            <div class="input-wrapper" [class.has-error]="isFieldInvalid('phoneNo')" [class.has-success]="isFieldValid('phoneNo')">
-              <div class="input-icon px-1">
-                <i class="fas fa-phone"></i>
-              </div>
+            <div class="input-field-box" [class.has-error]="isFieldInvalid('phoneNo')" [class.has-success]="isFieldValid('phoneNo')">
+              <span class="field-icon"><i class="fas fa-phone"></i></span>
               <input
-                type="text"
-                class="form-control-custom"
+                type="tel"
+                inputmode="numeric"
+                maxlength="11"
+                class="field-input"
                 id="phoneNo"
                 formControlName="phoneNo"
-                placeholder="Enter your mobile number"
-                [class.is-invalid]="isFieldInvalid('phoneNo')"
-                [class.is-valid]="isFieldValid('phoneNo')"
+                (input)="onPhoneInput($event)"
+                placeholder="01XXXXXXXXX"
               />
-
-              <div class="validation-icon" *ngIf="isFieldValid('phoneNo')">
-                <i class="fas fa-check"></i>
-              </div>
+              <span class="validation-icon" *ngIf="isFieldValid('phoneNo')">
+                <i class="fas fa-check-circle"></i>
+              </span>
             </div>
-
-            <!-- phoneNo Error Messages -->
-            <div class="input-error animate__animated animate__fadeInUp" *ngIf="loginForm.get('phoneNo')?.touched && loginForm.get('phoneNo')?.errors">
+            <div class="input-error" *ngIf="loginForm.get('phoneNo')?.touched && loginForm.get('phoneNo')?.errors">
               <i class="fas fa-exclamation-circle"></i>
-              <span *ngIf="loginForm.get('phoneNo')?.errors?.['required']">phoneNo is required</span>
-              <span *ngIf="loginForm.get('phoneNo')?.errors?.['minlength']">Please enter a valid phoneNo</span>
-              <span *ngIf="loginForm.get('phoneNo')?.errors?.['pattern']">Enter a valid 11 digit phoneNo</span>
+              <span *ngIf="loginForm.get('phoneNo')?.errors?.['required']">Phone number is required.</span>
+              <span *ngIf="loginForm.get('phoneNo')?.errors?.['minlength'] || loginForm.get('phoneNo')?.errors?.['maxlength'] || loginForm.get('phoneNo')?.errors?.['pattern']">Enter a valid 11-digit BD mobile number (e.g. 017XXXXXXXX).</span>
             </div>
           </div>
 
-          <!-- Remember Me & Forgot Password -->
+          <!-- Remember Me -->
           <div class="form-options">
-            <div class="remember-me">
-              <input
-                type="checkbox"
-                id="remember"
-                class="custom-checkbox"
-                formControlName="rememberMe"
-              >
-              <label for="remember" class="checkbox-label">
-                <span class="checkmark"></span>
-                Remember me
-              </label>
-            </div>
+            <label for="remember" class="checkbox-label">
+              <input type="checkbox" id="remember" class="custom-checkbox" formControlName="rememberMe">
+              <span class="checkmark"></span>
+              <span>Remember me</span>
+            </label>
           </div>
 
           <!-- Submit Button -->
-          <button
-            type="submit"
-            class="btn-login"
-            [disabled]="loginForm.invalid || loading"
-            [class.loading]="loading"
-          >
-            <div class="btn-content">
-              <span class="btn-text" *ngIf="!loading">
-                <i class="fas fa-sign-in-alt"></i>
-                Sign In
-              </span>
-              <span class="btn-text" *ngIf="loading">
-                <div class="loading-spinner"></div>
-                Signing In...
-              </span>
-            </div>
-            <div class="btn-shine"></div>
+          <button type="submit" class="btn-login" [disabled]="loginForm.invalid || loading">
+            <span *ngIf="!loading" class="d-inline-flex align-items-center gap-2">
+              <i class="fas fa-sign-in-alt"></i>
+              Send OTP &amp; Sign In
+            </span>
+            <span *ngIf="loading" class="d-inline-flex align-items-center gap-2">
+              <span class="loading-spinner"></span>
+              Sending OTP...
+            </span>
           </button>
-
-          <!-- Social Login -->
-          <!--<div class="social-login">
-            <div class="divider">
-              <span class="divider-text">Or continue with</span>
-            </div>
-            <div class="social-buttons">
-              <button
-                type="button"
-                class="btn-social google"
-                (click)="loginWithGoogle()"
-                [disabled]="loading"
-              >
-                <i class="fab fa-google"></i>
-                <span>Google</span>
-              </button>
-              <button
-                type="button"
-                class="btn-social facebook"
-                (click)="loginWithFacebook()"
-                [disabled]="loading"
-              >
-                <i class="fab fa-facebook-f"></i>
-                <span>Facebook</span>
-              </button>
-            </div>
-          </div>-->
         </form>
 
         <!-- Register Link -->
@@ -154,8 +100,7 @@
           <p class="register-text">
             Don't have an account?
             <a routerLink="/register" class="register-btn">
-              Create Account
-              <i class="fas fa-arrow-right"></i>
+              Create Account <i class="fas fa-arrow-right ms-1"></i>
             </a>
           </p>
         </div>
@@ -164,93 +109,67 @@
   </div>
 </div>
 
-<!--modal for otp input-->
+<!-- Compact Mobile-First OTP Modal -->
 <ng-template #content let-c="close" let-d="dismiss">
-  <div class="modal-content border-0 rounded-4 shadow-lg">
-    <div class="modal-header border-0 pb-0">
-      <h4 class="modal-title fw-bold" id="modal-basic-title">Enter Verification Code</h4>
-      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
-    </div>
-    <div class="modal-body pt-0">
-      <div class="text-center alert alert-danger animate__animated animate__shakeX" *ngIf="errorMessage">
-        <i class="fas fa-exclamation-triangle"></i>
-        {{ errorMessage }}
+  <div class="otp-modal-container">
+    <button type="button" class="btn-close otp-close-btn" aria-label="Close" (click)="d('Cross click')"></button>
+
+    <div class="otp-header text-center">
+      <!-- Animated Circular Countdown Ring -->
+      <div class="otp-ring-wrapper mx-auto mb-2" [class.ring-urgent]="countdown <= 15">
+        <svg class="otp-ring-svg" viewBox="0 0 44 44">
+          <circle class="otp-ring-bg" cx="22" cy="22" r="18"></circle>
+          <circle
+            class="otp-ring-progress"
+            cx="22"
+            cy="22"
+            r="18"
+            [style.stroke-dashoffset]="getCountdownOffset()"
+          ></circle>
+        </svg>
+        <span class="otp-ring-text">{{ countdown }}s</span>
       </div>
-      <p class="text-muted text-center small">
-        A 6-digit code was sent to your phone.
+
+      <h5 class="otp-title">Enter Verification Code</h5>
+      <p class="otp-subtitle">
+        Sent to <span class="otp-phone-badge">{{ loginForm.get('phoneNo')?.value }}</span>
       </p>
-      <div class="countdown-container">
-        <div class="progress">
-          <div
-            class="progress-bar"
-            role="progressbar"
-            [style.width.%]="(countdown / maxCountdown) * 100"
-            [attr.aria-valuenow]="(countdown / maxCountdown) * 100"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          ></div>
-        </div>
-        <p class="countdown-text">Expires in {{ countdown }} seconds</p>
+    </div>
+
+    <div class="otp-body">
+      <div class="alert alert-danger py-1 px-2 small text-center mb-2" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-triangle me-1"></i>{{ errorMessage }}
       </div>
-      <div class="d-flex justify-content-center gap-2 mb-3 otp-input-container">
-        <input
-          #otp1 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (input)="onOtpChange(otp1, otp2)"
-        >
-        <input
-          #otp2 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (input)="onOtpChange(otp2, otp3)"
-        >
-        <input
-          #otp3 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (input)="onOtpChange(otp3, otp4)"
-        >
-        <input
-          #otp4 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (input)="onOtpChange(otp4, otp5)"
-        >
-        <input
-          #otp5 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (input)="onOtpChange(otp5, otp6)"
-        >
-        <input
-          #otp6 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (input)="onOtpChange(otp6, null)"
-        >
+
+      <div class="otp-input-container" (paste)="onOtpPaste($event)">
+        <input #otp1 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp2)" (keydown)="onOtpKeyDown($event, null)" autocomplete="one-time-code">
+        <input #otp2 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp3)" (keydown)="onOtpKeyDown($event, otp1)">
+        <input #otp3 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp4)" (keydown)="onOtpKeyDown($event, otp2)">
+        <input #otp4 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp5)" (keydown)="onOtpKeyDown($event, otp3)">
+        <input #otp5 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp6)" (keydown)="onOtpKeyDown($event, otp4)">
+        <input #otp6 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, null)" (keydown)="onOtpKeyDown($event, otp5)">
       </div>
-      <div class="text-center small mt-3">
-        Didn't receive the code?
-        <a
-          href="#"
-          class="text-decoration-none fw-bold"
-          (click)="resendOTP()"
-          [ngClass]="{'disabled-link': resendDisabled}"
-        >
+
+      <div class="text-center small mt-2">
+        <span class="text-muted">Didn't receive the code?</span>
+        <button type="button" class="btn btn-link p-0 fw-bold small text-decoration-none ms-1 resend-btn"
+          (click)="resendOTP()" [disabled]="resendDisabled">
           Resend OTP
-        </a>
-        <span *ngIf="resendDisabled" class="text-muted ms-1">(<span id="countdown">{{ countdown }}</span>s)</span>
+        </button>
       </div>
     </div>
-    <div class="modal-footer border-0 pt-0 d-flex justify-content-between">
-      <button type="button" class="btn btn-outline-secondary rounded-pill flex-grow-1 me-2" (click)="d('Cross click')">
-        Cancel
-      </button>
-      <button
-        type="button"
-        class="btn btn-primary rounded-pill flex-grow-1 ms-2"
-        (click)="verifyOTP(content)"
-        [disabled]="otp.length !== 6"
-      >
-        Verify
+
+    <div class="otp-footer">
+      <button type="button" class="otp-cancel-btn" (click)="d('Cross click')">Cancel</button>
+      <button type="button" class="otp-submit-btn" (click)="verifyOTP(content)" [disabled]="otp.length !== 6">
+        Verify &amp; Login
       </button>
     </div>
   </div>
 </ng-template>
-
-

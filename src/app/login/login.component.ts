@@ -53,17 +53,29 @@ export class LoginComponent implements OnInit {
     // Initialize the login form with FormControls and Validators
     this.loginForm = new FormGroup({
       name: new FormControl('', [
-          Validators.required,
-          Validators.pattern('^[a-zA-Z0-9 ]+$'),
-          Validators.minLength(2)
-        ]),
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(50),
+        Validators.pattern('^[a-zA-Z0-9 ]+$')
+      ]),
       phoneNo: new FormControl('', [
         Validators.required,
-        Validators.pattern('^(?:\\+88|88)?01[3-9]\\d{8}$'),
+        Validators.minLength(11),
         Validators.maxLength(11),
+        Validators.pattern(/^01[3-9][0-9]{8}$/)
       ]),
       rememberMe: new FormControl(false) // For the "Remember me" checkbox
     });
+  }
+
+  onPhoneInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const digits = input.value.replace(/\D/g, '').slice(0, 11);
+    if (input.value !== digits) {
+      input.value = digits;
+    }
+    this.loginForm.get('phoneNo')?.setValue(digits, { emitEvent: true });
+    this.loginForm.get('phoneNo')?.markAsDirty();
   }
 
 
@@ -99,13 +111,17 @@ export class LoginComponent implements OnInit {
       // Call the authentication service
       this.authService.login(name, phoneNo).subscribe({
         next: (response) => {
+          this.otp = '';
+          this.countdown = environment.otpExpiryTimeInMin * 60;
+          this.resendDisabled = true;
+          this.errorMessage = null;
           this.startCountdown();
           //open modal for otp verification
           const modalRef = this.modalService.open(modal, {
-            size: 'md',
             backdrop: 'static',
             centered: true,
-            keyboard: false
+            keyboard: false,
+            windowClass: 'otp-modal-window'
           });
 
           modalRef.result.then(
@@ -213,15 +229,62 @@ export class LoginComponent implements OnInit {
     }
   }
 
+  onOtpInput(event: Event, nextInput: HTMLInputElement | null) {
+    const input = event.target as HTMLInputElement;
+    if (input && input.value) {
+      const numeric = input.value.replace(/\D/g, '');
+      input.value = numeric ? numeric.slice(-1) : '';
+      if (input.value && nextInput) {
+        nextInput.focus();
+        nextInput.select();
+      }
+    }
+    this.otp = this.otpInputs.map(el => el.nativeElement.value).join('');
+  }
+
+  onOtpKeyDown(event: KeyboardEvent, prevInput: HTMLInputElement | null) {
+    const input = event.target as HTMLInputElement;
+    if (event.key === 'Backspace' && (!input.value || input.value === '') && prevInput) {
+      prevInput.focus();
+      prevInput.select();
+    }
+  }
+
+  onOtpPaste(event: ClipboardEvent) {
+    event.preventDefault();
+    const digits = (event.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+    if (digits && this.otpInputs) {
+      const inputsArray = Array.from(this.otpInputs);
+      digits.split('').forEach((digit, index) => {
+        if (inputsArray[index]) {
+          inputsArray[index].nativeElement.value = digit;
+        }
+      });
+      this.otp = inputsArray.map(el => el.nativeElement.value).join('');
+      const lastIndex = Math.min(digits.length, 5);
+      if (inputsArray[lastIndex]) {
+        inputsArray[lastIndex].nativeElement.focus();
+      }
+    }
+  }
+
+  getCountdownOffset(): number {
+    const circumference = 113.1;
+    if (!this.maxCountdown) return 0;
+    return circumference * (1 - Math.max(0, this.countdown) / this.maxCountdown);
+  }
+
   resendOTP() {
     // Logic to resend OTP
     console.log('Resending OTP...');
+    clearInterval(this.countdownInterval);
     this.resendDisabled = true;
-    this.countdown = 60; // Reset countdown
+    this.countdown = this.maxCountdown;
     this.startCountdown();
   }
 
   startCountdown() {
+    clearInterval(this.countdownInterval);
     this.countdownInterval = setInterval(() => {
       this.countdown--;
       if (this.countdown <= 0) {

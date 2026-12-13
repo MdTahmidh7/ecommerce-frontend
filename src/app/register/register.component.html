@@ -1,250 +1,181 @@
-<div class="">
+<div class="auth-page-container">
   <div class="registration-card">
     <!-- Header Section -->
-    <div class="card-header">
-      <div class="header-content">
-        <h3 class="modal-title" id="modal-title">Create an Account</h3>
-        <p class="modal-subtitle">Already have an account?
-          <button
-            class="btn btn-sm text-white p-0 ms-1 bg-dark rounded-2 px-2"
-            (click)="redirectToLogin()"
-          >
-            Login
-          </button>
-        </p>
+    <div class="auth-card-header">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <div>
+          <h3 class="modal-title mb-0" id="modal-title">Create an Account</h3>
+          <p class="modal-subtitle mb-0">
+            Already have an account?
+            <a href="javascript:void(0)" class="login-inline-link" (click)="redirectToLogin()">Login</a>
+          </p>
+        </div>
       </div>
     </div>
 
     <!-- Form Body -->
-    <div class="card-body">
+    <div class="auth-card-body">
       <form [formGroup]="registrationForm" class="contact-form">
-
-        <div class="row">
+        <div class="row g-3">
           <!-- Name -->
-          <div class="form-group col-md-6">
-            <label for="firstName">Name</label>
+          <div class="col-md-6">
+            <label for="name" class="form-label-custom">Name</label>
             <input
               type="text"
               id="name"
-              class="form-control"
+              maxlength="50"
+              class="form-control custom-input"
               formControlName="name"
               placeholder="Enter your name"
             >
             <div class="error-message" *ngIf="isFieldInvalid('name')">
-              <svg
-                class="error-icon"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-              </svg>
+              <i class="fas fa-exclamation-circle me-1"></i>
               <span *ngIf="registrationForm.get('name')?.errors?.['required']">Name is required.</span>
               <span *ngIf="registrationForm.get('name')?.errors?.['minlength']">Must be at least 2 characters.</span>
+              <span *ngIf="registrationForm.get('name')?.errors?.['maxlength']">Name cannot exceed 50 characters.</span>
+              <span *ngIf="registrationForm.get('name')?.errors?.['pattern']">Special characters are not allowed.</span>
             </div>
           </div>
+
           <!-- Phone Number -->
-          <div class="form-group col-md-6">
-            <label for="phoneNumber">Phone Number</label>
+          <div class="col-md-6">
+            <label for="phoneNumber" class="form-label-custom">Phone Number</label>
             <input
               type="tel"
+              inputmode="numeric"
+              maxlength="11"
               id="phoneNumber"
-              class="form-control"
+              class="form-control custom-input"
               formControlName="phoneNumber"
-              placeholder="01xxxxxxxxx">
+              (input)="onPhoneInput($event)"
+              placeholder="01XXXXXXXXX"
+            >
             <div class="error-message" *ngIf="isFieldInvalid('phoneNumber')">
-              <svg class="error-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-              </svg>
+              <i class="fas fa-exclamation-circle me-1"></i>
               <span *ngIf="registrationForm.get('phoneNumber')?.errors?.['required']">Phone number is required.</span>
-              <span *ngIf="registrationForm.get('phoneNumber')?.errors?.['pattern']">Please enter a valid phone number.</span>
+              <span *ngIf="registrationForm.get('phoneNumber')?.errors?.['minlength'] || registrationForm.get('phoneNumber')?.errors?.['maxlength'] || registrationForm.get('phoneNumber')?.errors?.['pattern']">Enter a valid 11-digit BD mobile number (e.g. 017XXXXXXXX).</span>
             </div>
           </div>
-        </div>
 
-
-        <!-- Location Dropdowns -->
-        <!--For new register approach user must type DistrictName and UpazilaName-->
-        <!--<div class="location-group">
-          <div class="form-group">
-            <label for="division">Select Division</label>
-            <select
-              id="division"
-              class="form-control"
-              (change)="onDivisionChange($event)"
-            >
-              <option value="">Select division</option>
-              <option *ngFor="let division of divisions" [value]="division.id">
-                {{ division.bnName }}
-              </option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="district">Select District</label>
-            <select
-              id="district" class="form-control"
-              [disabled]="!districts.length"
-              (change)="onDistrictChange($event)"
-            >
-              <option value="">Select district</option>
-              <option *ngFor="let district of districts" [value]="district.id">
-                {{ district.bnName }}
-              </option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="upazila">Select Upazila</label>
-            <select
-              id="upazila"
-              class="form-control"
-              formControlName="upazilaId"
-              [disabled]="!upazilas.length"
-            >
-              <option value="">Select upazila</option>
-              <option *ngFor="let upazila of upazilas" [value]="upazila.id">
-                {{ upazila.bnName }}
-              </option>
-            </select>
-          </div>
-        </div>-->
-
-        <div class="row">
-          <!--districtName Input-->
-          <div class="form-group col-md-6">
-            <label for="phoneNumber">District Name</label>
+          <!-- District Name -->
+          <div class="col-md-6">
+            <label for="districtName" class="form-label-custom">District Name</label>
             <input
               type="text"
               id="districtName"
-              class="form-control"
+              maxlength="50"
+              class="form-control custom-input"
               formControlName="districtName"
-              placeholder="Type district name here"
+              placeholder="e.g. Munshiganj"
             >
             <div class="error-message" *ngIf="isFieldInvalid('districtName')">
-              <svg class="error-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-              </svg>
-              <span *ngIf="registrationForm.get('districtName')?.errors?.['required']">District Name number is required.</span>
-              <span *ngIf="registrationForm.get('districtName')?.errors?.['pattern']">Please enter a valid District Name</span>
+              <i class="fas fa-exclamation-circle me-1"></i>
+              <span *ngIf="registrationForm.get('districtName')?.errors?.['required']">District name is required.</span>
+              <span *ngIf="registrationForm.get('districtName')?.errors?.['maxlength']">Cannot exceed 50 characters.</span>
+              <span *ngIf="registrationForm.get('districtName')?.errors?.['pattern']">Enter a valid District Name.</span>
             </div>
           </div>
-          <!--upazilaName Input-->
-          <div class="form-group col-md-6">
-            <label for="phoneNumber">Upazila Name</label>
+
+          <!-- Upazila Name -->
+          <div class="col-md-6">
+            <label for="upazilaName" class="form-label-custom">Upazila Name</label>
             <input
               type="text"
               id="upazilaName"
-              class="form-control"
+              maxlength="50"
+              class="form-control custom-input"
               formControlName="upazilaName"
-              placeholder="Type upazila name here"
+              placeholder="e.g. Shirajdikhan"
             >
             <div class="error-message" *ngIf="isFieldInvalid('upazilaName')">
-              <svg class="error-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-              </svg>
-              <span *ngIf="registrationForm.get('upazilaName')?.errors?.['required']">Upazila Name number is required.</span>
-              <span *ngIf="registrationForm.get('upazilaName')?.errors?.['pattern']">Please enter a valid Upazila Name</span>
+              <i class="fas fa-exclamation-circle me-1"></i>
+              <span *ngIf="registrationForm.get('upazilaName')?.errors?.['required']">Upazila name is required.</span>
+              <span *ngIf="registrationForm.get('upazilaName')?.errors?.['maxlength']">Cannot exceed 50 characters.</span>
+              <span *ngIf="registrationForm.get('upazilaName')?.errors?.['pattern']">Enter a valid Upazila Name.</span>
             </div>
           </div>
         </div>
-
       </form>
     </div>
 
     <!-- Footer Buttons -->
-    <div class="card-footer">
-      <button
-        type="button"
-        class="btn-sm btn btn-ghost"
-        (click)="redirectToLogin()"
-      >
-        <span>Cancel</span>
+    <div class="auth-card-footer">
+      <button type="button" class="btn-ghost" (click)="redirectToLogin()">
+        Cancel
       </button>
-
       <button
         type="button"
-        class="btn btn-sm btn-primary"
+        class="btn-submit-primary"
         [disabled]="registrationForm.invalid"
         (click)="onSubmit(verifyOtpModal)"
       >
-        <span>Register</span>
+        <i class="fas fa-user-check me-2"></i>Register
       </button>
     </div>
   </div>
 </div>
 
-<!-- OTP Modal Template (reused from previous response) -->
+<!-- Compact Mobile-First OTP Modal -->
 <ng-template #verifyOtpModal let-c="close" let-d="dismiss">
-  <div class="modal-content border-0 rounded-4 shadow-lg">
-    <div class="modal-header border-0 pb-0">
-      <h4 class="modal-title fw-bold" id="modal-basic-title">Enter Verification Code</h4>
-      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
-    </div>
-    <div class="modal-body pt-0">
-      <div class="text-center alert alert-danger animate__animated animate__shakeX" *ngIf="errorMessage">
-        <i class="fas fa-exclamation-triangle"></i>
-        {{ errorMessage }}
+  <div class="otp-modal-container">
+    <button type="button" class="btn-close otp-close-btn" aria-label="Close" (click)="d('Cross click')"></button>
+
+    <div class="otp-header text-center">
+      <div class="otp-ring-wrapper mx-auto mb-2" [class.ring-urgent]="countdown <= 15">
+        <svg class="otp-ring-svg" viewBox="0 0 44 44">
+          <circle class="otp-ring-bg" cx="22" cy="22" r="18"></circle>
+          <circle
+            class="otp-ring-progress"
+            cx="22"
+            cy="22"
+            r="18"
+            [style.stroke-dashoffset]="getCountdownOffset()"
+          ></circle>
+        </svg>
+        <span class="otp-ring-text">{{ countdown }}s</span>
       </div>
-      <p class="text-muted text-center small">
-        A 6-digit code was sent to your phone.
+
+      <h5 class="otp-title">Enter Verification Code</h5>
+      <p class="otp-subtitle">
+        Sent to <span class="otp-phone-badge">{{ registrationForm.get('phoneNumber')?.value }}</span>
       </p>
-      <div class="countdown-container">
-        <div class="progress">
-          <div
-            class="progress-bar"
-            role="progressbar"
-            [style.width.%]="(countdown / maxCountdown) * 100"
-            [attr.aria-valuenow]="(countdown / maxCountdown) * 100"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          ></div>
-        </div>
-        <p class="countdown-text">Expires in {{ countdown }} seconds</p>
+    </div>
+
+    <div class="otp-body">
+      <div class="alert alert-danger py-1 px-2 small text-center mb-2" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-triangle me-1"></i>{{ errorMessage }}
       </div>
-      <div class="d-flex justify-content-center gap-2 mb-3 otp-input-container">
-        <input
-          #otp1 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (keyup)="onOtpChange($event, otp2, null)"
-        >
-        <input
-          #otp2 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (keyup)="onOtpChange($event, otp3, otp1)"
-        >
-        <input
-          #otp3 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (keyup)="onOtpChange($event, otp4, otp2)"
-        >
-        <input
-          #otp4 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (keyup)="onOtpChange($event, otp5, otp3)"
-        >
-        <input
-          #otp5 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (keyup)="onOtpChange($event, otp6, otp4)"
-        >
-        <input
-          #otp6 type="text" maxlength="1"
-          class="form-control text-center otp-input"
-          (keyup)="onOtpChange($event, null, otp5)"
-        >
+
+      <div class="otp-input-container" (paste)="onOtpPaste($event)">
+        <input #otp1 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp2)" (keydown)="onOtpKeyDown($event, null)" autocomplete="one-time-code">
+        <input #otp2 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp3)" (keydown)="onOtpKeyDown($event, otp1)">
+        <input #otp3 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp4)" (keydown)="onOtpKeyDown($event, otp2)">
+        <input #otp4 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp5)" (keydown)="onOtpKeyDown($event, otp3)">
+        <input #otp5 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, otp6)" (keydown)="onOtpKeyDown($event, otp4)">
+        <input #otp6 type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box"
+          (input)="onOtpInput($event, null)" (keydown)="onOtpKeyDown($event, otp5)">
       </div>
-      <div class="text-center small mt-3">
-        Didn't receive the code?
-        <a href="#" class="text-decoration-none fw-bold" (click)="resendOTP()" [ngClass]="{'disabled-link': resendDisabled}">
+
+      <div class="text-center small mt-2">
+        <span class="text-muted">Didn't receive the code?</span>
+        <button type="button" class="btn btn-link p-0 fw-bold small text-decoration-none ms-1 resend-btn"
+          (click)="resendOTP()" [disabled]="resendDisabled">
           Resend OTP
-        </a>
-        <span *ngIf="resendDisabled" class="text-muted ms-1">(<span id="countdown">{{ countdown }}</span>s)</span>
+        </button>
       </div>
     </div>
-    <div class="modal-footer border-0 pt-0 d-flex justify-content-between">
-      <button type="button" class="btn btn-outline-secondary rounded-pill flex-grow-1 me-2" (click)="d('Cross click')">
-        Cancel
-      </button>
-      <button type="button" class="btn btn-primary rounded-pill flex-grow-1 ms-2" (click)="verifyOTP(verifyOtpModal)" [disabled]="otp.length !== 6">
+
+    <div class="otp-footer">
+      <button type="button" class="otp-cancel-btn" (click)="d('Cross click')">Cancel</button>
+      <button type="button" class="otp-submit-btn" (click)="verifyOTP(verifyOtpModal)" [disabled]="otp.length !== 6">
         Verify
       </button>
     </div>

@@ -50,11 +50,21 @@ export class RegisterComponent implements OnInit{
     private registerService: RegisterService
   ) {
     this.registrationForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(2)]],
-      phoneNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{10,15}$/)]],
-      districtName: ['', Validators.required],
-      upazilaName: ['', Validators.required]
+      name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50), Validators.pattern(/^[a-zA-Z0-9 ]+$/)]],
+      phoneNumber: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11), Validators.pattern(/^01[3-9][0-9]{8}$/)]],
+      districtName: ['', [Validators.required, Validators.maxLength(50)]],
+      upazilaName: ['', [Validators.required, Validators.maxLength(50)]]
     });
+  }
+
+  onPhoneInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const digits = input.value.replace(/\D/g, '').slice(0, 11);
+    if (input.value !== digits) {
+      input.value = digits;
+    }
+    this.registrationForm.get('phoneNumber')?.setValue(digits, { emitEvent: true });
+    this.registrationForm.get('phoneNumber')?.markAsDirty();
   }
 
   ngOnInit(): void {
@@ -78,14 +88,17 @@ export class RegisterComponent implements OnInit{
       //call register API
       this.authService.register(this.user).subscribe({
         next: (response) => {
+          this.otp = '';
+          this.countdown = this.maxCountdown;
+          this.resendDisabled = true;
           this.startCountdown();
           console.log('Contact registered successfully:', response);
           this.errorMessage = null;
-          const modalRef = this.modalService.open(verifyOtpModal, {
-            size: 'md',
+          this.modalService.open(verifyOtpModal, {
             backdrop: 'static',
             centered: true,
-            keyboard: false
+            keyboard: false,
+            windowClass: 'otp-modal-window'
           });
         },
         error: (error) => {
@@ -164,6 +177,51 @@ export class RegisterComponent implements OnInit{
     this.updateOtpString();
   }
 
+  onOtpInput(event: Event, nextInput: HTMLInputElement | null) {
+    const input = event.target as HTMLInputElement;
+    if (input && input.value) {
+      const numeric = input.value.replace(/\D/g, '');
+      input.value = numeric ? numeric.slice(-1) : '';
+      if (input.value && nextInput) {
+        nextInput.focus();
+        nextInput.select();
+      }
+    }
+    this.updateOtpString();
+  }
+
+  onOtpKeyDown(event: KeyboardEvent, prevInput: HTMLInputElement | null) {
+    const input = event.target as HTMLInputElement;
+    if (event.key === 'Backspace' && (!input.value || input.value === '') && prevInput) {
+      prevInput.focus();
+      prevInput.select();
+    }
+  }
+
+  onOtpPaste(event: ClipboardEvent) {
+    event.preventDefault();
+    const digits = (event.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+    if (digits && this.otpInputs) {
+      const inputsArray = Array.from(this.otpInputs);
+      digits.split('').forEach((digit, index) => {
+        if (inputsArray[index]) {
+          inputsArray[index].nativeElement.value = digit;
+        }
+      });
+      this.updateOtpString();
+      const lastIndex = Math.min(digits.length, 5);
+      if (inputsArray[lastIndex]) {
+        inputsArray[lastIndex].nativeElement.focus();
+      }
+    }
+  }
+
+  getCountdownOffset(): number {
+    const circumference = 113.1;
+    if (!this.maxCountdown) return 0;
+    return circumference * (1 - Math.max(0, this.countdown) / this.maxCountdown);
+  }
+
   // A helper method to combine all input values into a single string
   updateOtpString() {
     this.otp = this.otpInputs.map(input => input.nativeElement.value).join('');
@@ -171,6 +229,7 @@ export class RegisterComponent implements OnInit{
   }
 
   startCountdown() {
+    clearInterval(this.countdownInterval);
     this.countdownInterval = setInterval(() => {
       this.countdown--;
       if (this.countdown <= 0) {

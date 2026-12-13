@@ -251,6 +251,7 @@
             <input
               type="text"
               id="name"
+              maxlength="50"
               class="form-control checkout-input"
               formControlName="name"
               [class.is-invalid]="isFieldInvalid('name')"
@@ -259,6 +260,8 @@
             <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('name')">
               <span *ngIf="checkoutForm.get('name')?.errors?.['required']">নাম দেওয়া আবশ্যক</span>
               <span *ngIf="checkoutForm.get('name')?.errors?.['minlength']">কমপক্ষে ২ অক্ষর হতে হবে</span>
+              <span *ngIf="checkoutForm.get('name')?.errors?.['maxlength']">নাম ৫০ অক্ষরের বেশি হতে পারবে না</span>
+              <span *ngIf="checkoutForm.get('name')?.errors?.['pattern']">নামে কোনো স্পেশাল ক্যারেক্টার ব্যবহার করা যাবে না</span>
             </div>
           </div>
 
@@ -267,16 +270,18 @@
             <label for="phoneNumber" class="checkout-label">মোবাইল নম্বর <span class="text-danger">*</span></label>
             <input
               type="tel"
+              inputmode="numeric"
               id="phoneNumber"
               class="form-control checkout-input"
               formControlName="phoneNumber"
+              (input)="onPhoneInput($event)"
               [class.is-invalid]="isFieldInvalid('phoneNumber')"
               placeholder="01XXXXXXXXX"
-              [maxLength]="11"
+              maxlength="11"
             />
             <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('phoneNumber')">
               <span *ngIf="checkoutForm.get('phoneNumber')?.errors?.['required']">মোবাইল নম্বর দিন</span>
-              <span *ngIf="checkoutForm.get('phoneNumber')?.errors?.['pattern']">সঠিক ১১ ডিজিট মোবাইল নম্বর দিন</span>
+              <span *ngIf="checkoutForm.get('phoneNumber')?.errors?.['minlength'] || checkoutForm.get('phoneNumber')?.errors?.['maxlength'] || checkoutForm.get('phoneNumber')?.errors?.['pattern']">সঠিক ১১ ডিজিট বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)</span>
             </div>
           </div>
 
