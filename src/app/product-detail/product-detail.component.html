@@ -159,6 +159,9 @@
         </div>
       </div>
     }
+
+    <!-- Customer Reviews & Ratings -->
+    <app-product-reviews *ngIf="product.id" [productId]="product.id"></app-product-reviews>
   </div>
 </div>
 

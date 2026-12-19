@@ -16,12 +16,13 @@ import {OrderService} from '../order.service';
 import {AlertService} from '../common-service/alert.service';
 import {AppComponent} from '../app.component';
 import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
+import {ProductReviewsComponent} from './product-reviews/product-reviews.component';
 
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, FormsModule, ProductReviewsComponent],
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css']
 })

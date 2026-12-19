@@ -234,8 +234,8 @@
 }
 
 .status-shipped {
-  background-color: var(--color-primary-light);
-  color: var(--color-primary);
+  background-color: var(--color-shipped-soft);
+  color: var(--color-shipped);
 }
 
 .status-delivered {

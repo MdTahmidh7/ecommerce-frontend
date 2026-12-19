@@ -1,1 +1,114 @@
-<p>Analytics is Coming soon!</p>
+<section class="admin-dashboard py-3 py-md-4">
+  <div class="container-xl">
+    <!-- Review Moderation & Approval Control -->
+    <div class="review-moderation-card">
+      <div class="moderation-header">
+        <div>
+          <h1 class="moderation-title mb-1">
+            <i class="fas fa-comments me-2 text-primary-token"></i>Customer Reviews Moderation
+          </h1>
+          <p class="dashboard-subtitle mb-0">
+            Control whether new reviews appear immediately or require admin approval
+          </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <div class="form-check form-switch mb-0 approval-switch-box">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="reviewApprovalSwitch"
+              [checked]="reviewApprovalRequired"
+              [disabled]="savingReviewSetting"
+              (change)="toggleApprovalRequired()">
+            <label class="form-check-label small fw-semibold" for="reviewApprovalSwitch">
+              Require Approval: <strong>{{ reviewApprovalRequired ? 'ON' : 'OFF' }}</strong>
+            </label>
+          </div>
+
+          <div class="btn-group btn-group-sm" role="group" aria-label="Filter reviews">
+            <button
+              type="button"
+              class="btn btn-filter-pill"
+              [class.active]="reviewsFilter === 'ALL'"
+              (click)="onReviewsFilterChange('ALL')">All</button>
+            <button
+              type="button"
+              class="btn btn-filter-pill"
+              [class.active]="reviewsFilter === 'PENDING'"
+              (click)="onReviewsFilterChange('PENDING')">Pending</button>
+            <button
+              type="button"
+              class="btn btn-filter-pill"
+              [class.active]="reviewsFilter === 'APPROVED'"
+              (click)="onReviewsFilterChange('APPROVED')">Approved</button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="reviewsLoading" class="text-center py-4 small text-muted">
+        Loading reviews...
+      </div>
+
+      <div *ngIf="!reviewsLoading && adminReviews.length === 0" class="text-center py-4 small text-muted">
+        No reviews found for this filter.
+      </div>
+
+      <div *ngIf="!reviewsLoading && adminReviews.length > 0" class="moderation-list">
+        <div class="moderation-item" *ngFor="let review of adminReviews">
+          <div class="moderation-item-main">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+              <span class="fw-bold text-dark">{{ review.productName }}</span>
+              <span class="review-rating-chip">
+                <i class="fas fa-star"></i> {{ review.rating }}/5
+              </span>
+              <span
+                class="approval-badge"
+                [class.approved]="review.approved"
+                [class.pending]="!review.approved">
+                {{ review.approved ? 'Approved' : 'Pending' }}
+              </span>
+            </div>
+            <p class="mb-1 small moderation-text">{{ review.reviewText }}</p>
+            <span class="text-muted small">
+              By {{ review.reviewerName }} • {{ review.createdAt | date:'MMM d, y, h:mm a' }}
+            </span>
+          </div>
+
+          <div class="moderation-actions">
+            <button
+              *ngIf="!review.approved"
+              type="button"
+              class="btn btn-sm btn-approve-review"
+              (click)="approveReview(review)">
+              <i class="fas fa-check me-1"></i>Approve
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-delete-review"
+              (click)="deleteReview(review)">
+              <i class="fas fa-trash-alt me-1"></i>Delete
+            </button>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-3" *ngIf="reviewsTotalPages > 1">
+          <button
+            type="button"
+            class="btn btn-sm btn-refresh"
+            [disabled]="reviewsPage === 0"
+            (click)="changeReviewsPage(reviewsPage - 1)">Prev</button>
+          <span class="small align-self-center text-muted">
+            Page {{ reviewsPage + 1 }} of {{ reviewsTotalPages }}
+          </span>
+          <button
+            type="button"
+            class="btn btn-sm btn-refresh"
+            [disabled]="reviewsPage + 1 >= reviewsTotalPages"
+            (click)="changeReviewsPage(reviewsPage + 1)">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
