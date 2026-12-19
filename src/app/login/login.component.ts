@@ -1,7 +1,7 @@
 import {Component, ElementRef, inject, OnInit, ViewChildren} from '@angular/core';
 import {CommonModule} from '@angular/common'; // For NgIf, NgClass
 import {AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms'; // For Reactive Forms
-import {Router, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {AuthService} from '../auth/auth.service';
 import {AppComponent} from '../app.component';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
@@ -35,6 +35,7 @@ export class LoginComponent implements OnInit {
   // Injected services
   private authService = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private appComponent = inject(AppComponent); // For global alerts (if needed, otherwise remove)
   otp: string = '';
   resendDisabled: boolean = true;
@@ -190,7 +191,14 @@ export class LoginComponent implements OnInit {
           this.errorMessage = null;
           this.modalService.dismissAll();
           this.alertService.success('Login Successful','Welcome back.');
-          this.router.navigate(['/dashboard']);
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+          if (this.authService.isAdminUser()) {
+            this.router.navigate(['/admin/dashboard']);
+          } else if (returnUrl && returnUrl.startsWith('/')) {
+            this.router.navigateByUrl(returnUrl);
+          } else {
+            this.router.navigate(['/home']);
+          }
         },
         error: (error) => {
           this.errorMessage = error.message || 'OTP verification failed. Please try again.';
