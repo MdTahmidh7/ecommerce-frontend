@@ -100,18 +100,31 @@ export class DashboardComponent implements OnInit {
   }
 
   deleteReview(review: AdminReviewItem): void {
-    this.adminReviewService.deleteReview(review.id).subscribe({
-      next: () => {
-        this.alertService.success('Deleted', 'Review removed successfully.');
-        this.loadAdminReviews();
-      },
-      error: (err) => {
-        this.alertService.error(
-          'Error',
-          this.alertService.extractErrorMessage(err, 'Failed to delete review.')
-        );
-      }
-    });
+    this.alertService
+      .confirm(
+        'Delete Review?',
+        `Are you sure you want to permanently delete this review by ${review.reviewerName}?`,
+        'Yes, Delete',
+        'Cancel',
+        'warning'
+      )
+      .then((result) => {
+        if (!result.isConfirmed) {
+          return;
+        }
+        this.adminReviewService.deleteReview(review.id).subscribe({
+          next: () => {
+            this.alertService.success('Deleted', 'Review removed successfully.');
+            this.loadAdminReviews();
+          },
+          error: (err) => {
+            this.alertService.error(
+              'Error',
+              this.alertService.extractErrorMessage(err, 'Failed to delete review.')
+            );
+          }
+        });
+      });
   }
 
   changeReviewsPage(nextPage: number): void {
