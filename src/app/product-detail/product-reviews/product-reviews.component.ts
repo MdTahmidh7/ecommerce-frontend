@@ -130,7 +130,7 @@ export class ProductReviewsComponent implements OnChanges {
       error: (err) => {
         const message = this.alertService.extractErrorMessage(
           err,
-          'Could not load customer reviews. Please try again.'
+          'রিভিউ লোড করা যায়নি। আবার চেষ্টা করুন।'
         );
         if (append) {
           this.loadMoreErrorMessage = message;
@@ -202,13 +202,13 @@ export class ProductReviewsComponent implements OnChanges {
           this.cancelReviewForm();
 
           if (created.approved) {
-            this.alertService.success('Review Submitted', 'Thank you for sharing your feedback!');
-            // Refresh page 0 so count, average rating, distribution, and newest review stay exact
+            this.alertService.success('রিভিউ জমা হয়েছে', 'আপনার মূল্যবান মতামতের জন্য ধন্যবাদ!');
+            // Refresh page 0 so count, average rating, and newest review stay exact
             this.getProductReviews(0, false);
           } else {
             this.alertService.success(
-              'Review Received',
-              'Your review has been submitted and is awaiting admin approval.'
+              'রিভিউ গৃহীত হয়েছে',
+              'আপনার রিভিউ জমা হয়েছে এবং অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।'
             );
           }
         },
@@ -216,9 +216,9 @@ export class ProductReviewsComponent implements OnChanges {
           this.isSubmittingReview = false;
           this.submitErrorMessage = this.alertService.extractErrorMessage(
             err,
-            'Failed to submit review. Please try again.'
+            'রিভিউ জমা দেওয়া যায়নি। আবার চেষ্টা করুন।'
           );
-          this.alertService.error('Submission Failed', this.submitErrorMessage);
+          this.alertService.error('ব্যর্থ হয়েছে', this.submitErrorMessage);
         }
       });
   }

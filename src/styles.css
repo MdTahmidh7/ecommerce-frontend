@@ -45,6 +45,8 @@
   --color-danger-soft: #FCE8E8;
   --color-info: #2B6CB0;
   --color-info-soft: #E3EFFB;
+  --color-shipped: #6D28D9;
+  --color-shipped-soft: #EDE9FE;
 
   /* Interactive States & Elevation */
   --color-disabled-bg: #D7E0DD;

@@ -1,29 +1,21 @@
-<section class="reviews-section-card mt-4" aria-label="Customer Reviews">
-  <!-- Header -->
+<section class="reviews-section-card mt-4" aria-label="কাস্টমার রিভিউ">
+  <!-- 1. Header -->
   <div class="reviews-header">
     <div class="reviews-header-title">
       <i class="fa-solid fa-star me-2 text-accent-star"></i>
       <h2 class="reviews-heading mb-0">
-        Customer Reviews <span class="review-count-badge">({{ totalProductReviewCount }})</span>
+        কাস্টমার রিভিউ <span class="review-count-badge">({{ totalProductReviewCount }})</span>
       </h2>
     </div>
-
-    <button
-      type="button"
-      class="btn-write-review"
-      (click)="handleWriteReviewClick()">
-      <i class="fa-solid" [ngClass]="showReviewForm ? 'fa-xmark' : 'fa-pen-to-square'"></i>
-      <span>{{ showReviewForm ? 'Close' : 'Write a Review' }}</span>
-    </button>
   </div>
 
-  <!-- Summary & Distribution -->
-  <div class="reviews-summary-grid" *ngIf="!isLoadingProductReviews && !reviewsErrorMessage">
+  <!-- 2. Average Rating Only + Write Review Button Underneath -->
+  <div class="reviews-summary-centered" *ngIf="!isLoadingProductReviews && !reviewsErrorMessage">
     <div class="average-rating-box">
       <div class="average-score">
-        {{ averageProductRating | number:'1.1-1' }} <span class="score-max">/ 5</span>
+        {{ averageProductRating | number:'1.1-1' }} <span class="score-max">/ ৫</span>
       </div>
-      <div class="star-row" [attr.aria-label]="'Average rating ' + averageProductRating + ' out of 5'">
+      <div class="star-row" [attr.aria-label]="'গড় রেটিং ' + averageProductRating + ' / 5'">
         <i
           *ngFor="let star of starLevels"
           class="fa-star"
@@ -31,29 +23,29 @@
         </i>
       </div>
       <p class="summary-caption mb-0">
-        Based on {{ totalProductReviewCount }} {{ totalProductReviewCount === 1 ? 'review' : 'reviews' }}
+        মোট {{ totalProductReviewCount }} টি রিভিউয়ের ভিত্তিতে
       </p>
     </div>
 
-    <div class="distribution-bars" *ngIf="ratingDistribution.length > 0">
-      <div class="dist-row" *ngFor="let row of ratingDistribution">
-        <span class="dist-label">{{ row.stars }} <i class="fa-solid fa-star filled-star-sm"></i></span>
-        <div class="dist-track">
-          <div class="dist-fill" [style.width.%]="row.percentage"></div>
-        </div>
-        <span class="dist-pct">{{ row.percentage | number:'1.0-0' }}%</span>
-      </div>
+    <div class="write-review-btn-wrap">
+      <button
+        type="button"
+        class="btn-write-review"
+        (click)="handleWriteReviewClick()">
+        <i class="fa-solid" [ngClass]="showReviewForm ? 'fa-xmark' : 'fa-pen-to-square'"></i>
+        <span>{{ showReviewForm ? 'বন্ধ করুন' : 'রিভিউ লিখুন' }}</span>
+      </button>
     </div>
   </div>
 
-  <!-- Write a Review Form (Authenticated Users) -->
+  <!-- 3. Write a Review Form (Under the Button) -->
   <div class="write-review-card" *ngIf="showReviewForm">
-    <h3 class="form-title mb-3">Write Your Review</h3>
+    <h3 class="form-title mb-3">আপনার রিভিউ লিখুন</h3>
 
     <!-- Star Selector -->
     <div class="mb-3">
-      <label class="form-label-custom">Your Rating <span class="required-mark">*</span></label>
-      <div class="star-selector" role="radiogroup" aria-label="Select star rating">
+      <label class="form-label-custom">আপনার রেটিং <span class="required-mark">*</span></label>
+      <div class="star-selector" role="radiogroup" aria-label="স্টার রেটিং নির্বাচন করুন">
         <button
           *ngFor="let star of starLevels"
           type="button"
@@ -62,7 +54,7 @@
           (mouseenter)="hoveredRating = star"
           (mouseleave)="hoveredRating = 0"
           (click)="selectRating(star)"
-          [attr.aria-label]="star + ' star' + (star > 1 ? 's' : '')"
+          [attr.aria-label]="star + ' স্টার'"
           [attr.aria-checked]="selectedRating === star">
           <i [ngClass]="star <= (hoveredRating || selectedRating) ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
         </button>
@@ -71,43 +63,43 @@
         </span>
       </div>
       <div class="validation-error" *ngIf="submitAttempted && selectedRating === 0">
-        Please select a star rating between 1 and 5.
+        অনুগ্রহ করে ১ থেকে ৫ স্টার রেটিং নির্বাচন করুন।
       </div>
     </div>
 
     <!-- Review Textarea -->
     <div class="mb-3">
       <label for="productReviewTextarea" class="form-label-custom">
-        Your Review <span class="required-mark">*</span>
+        আপনার মতামত <span class="required-mark">*</span>
       </label>
       <textarea
         id="productReviewTextarea"
         class="form-control review-textarea"
         rows="4"
         [(ngModel)]="reviewText"
-        placeholder="Share your experience with this product..."
+        placeholder="এই পণ্য সম্পর্কে আপনার অভিজ্ঞতা লিখুন..."
         [class.is-invalid]="(submitAttempted && isReviewBlank) || isReviewOverLimit">
       </textarea>
 
       <div class="counter-row mt-1">
         <span class="char-counter" [class.over-limit]="isReviewOverLimit">
-          {{ reviewCharacterCount }} / {{ maxReviewLength }} characters
+          {{ reviewCharacterCount }} / {{ maxReviewLength }} অক্ষর
         </span>
         <span class="char-remaining" [class.over-limit]="isReviewOverLimit">
           <ng-container *ngIf="remainingCharacters >= 0; else exceededText">
-            {{ remainingCharacters }} remaining
+            {{ remainingCharacters }} অক্ষর বাকি
           </ng-container>
           <ng-template #exceededText>
-            {{ -remainingCharacters }} over limit
+            {{ -remainingCharacters }} অক্ষর বেশি হয়েছে
           </ng-template>
         </span>
       </div>
 
       <div class="validation-error" *ngIf="submitAttempted && isReviewBlank">
-        Please write your review before submitting.
+        অনুগ্রহ করে আপনার রিভিউ লিখুন।
       </div>
       <div class="validation-error" *ngIf="isReviewOverLimit">
-        Review text cannot exceed {{ maxReviewLength }} characters.
+        রিভিউ সর্বোচ্চ {{ maxReviewLength }} অক্ষরের মধ্যে হতে হবে।
       </div>
     </div>
 
@@ -121,7 +113,7 @@
         class="btn-cancel-review"
         (click)="cancelReviewForm()"
         [disabled]="isSubmittingReview">
-        Cancel
+        বাতিল করুন
       </button>
       <button
         type="button"
@@ -129,7 +121,7 @@
         (click)="submitProductReview()"
         [disabled]="isSubmittingReview">
         <span *ngIf="isSubmittingReview" class="spinner-border spinner-border-sm me-1" role="status"></span>
-        {{ isSubmittingReview ? 'Submitting...' : 'Submit Review' }}
+        {{ isSubmittingReview ? 'জমা দেওয়া হচ্ছে...' : 'রিভিউ জমা দিন' }}
       </button>
     </div>
   </div>
@@ -137,14 +129,14 @@
   <!-- Loading Initial Reviews -->
   <div *ngIf="isLoadingProductReviews" class="reviews-loading-state">
     <div class="spinner-border text-primary-token" role="status"></div>
-    <p class="mb-0 mt-2">Loading customer reviews...</p>
+    <p class="mb-0 mt-2">রিভিউ লোড হচ্ছে...</p>
   </div>
 
   <!-- Error State -->
   <div *ngIf="!isLoadingProductReviews && reviewsErrorMessage" class="reviews-error-state" role="alert">
     <p class="mb-2">{{ reviewsErrorMessage }}</p>
     <button type="button" class="btn-retry-reviews" (click)="getProductReviews(0, false)">
-      <i class="fa-solid fa-rotate-right me-1"></i>Retry
+      <i class="fa-solid fa-rotate-right me-1"></i>আবার চেষ্টা করুন
     </button>
   </div>
 
@@ -153,11 +145,11 @@
     *ngIf="!isLoadingProductReviews && !reviewsErrorMessage && reviews.length === 0"
     class="reviews-empty-state">
     <i class="fa-regular fa-comment-dots empty-icon"></i>
-    <p class="fw-semibold mb-1">No reviews yet.</p>
-    <p class="text-muted-token small mb-0">Be the first to review this product!</p>
+    <p class="fw-semibold mb-1">এখনো কোনো রিভিউ নেই।</p>
+    <p class="text-muted-token small mb-0">এই পণ্যের প্রথম রিভিউ দিন!</p>
   </div>
 
-  <!-- Reviews List -->
+  <!-- 4. Posted Reviews List -->
   <div *ngIf="!isLoadingProductReviews && !reviewsErrorMessage && reviews.length > 0" class="reviews-list">
     <article class="review-item-card" *ngFor="let review of reviews">
       <div class="review-item-top">
@@ -169,7 +161,7 @@
           </div>
         </div>
 
-        <div class="review-stars-badge" [attr.aria-label]="review.rating + ' out of 5 stars'">
+        <div class="review-stars-badge" [attr.aria-label]="review.rating + ' / 5 স্টার'">
           <i
             *ngFor="let star of starLevels"
             class="fa-star"
@@ -195,7 +187,7 @@
         (click)="loadMoreProductReviews()"
         [disabled]="isLoadingMoreProductReviews">
         <span *ngIf="isLoadingMoreProductReviews" class="spinner-border spinner-border-sm me-2" role="status"></span>
-        {{ isLoadingMoreProductReviews ? 'Loading more reviews...' : 'Load More Reviews' }}
+        {{ isLoadingMoreProductReviews ? 'লোড হচ্ছে...' : 'আরো রিভিউ দেখুন' }}
       </button>
     </div>
   </div>
